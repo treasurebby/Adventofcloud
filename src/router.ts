@@ -1,5 +1,6 @@
 // Tiny hash router.
 import { useEffect, useState } from "preact/hooks";
+import { CONFIG } from "./config";
 
 export type Route =
   | { name: "home" }
@@ -15,7 +16,7 @@ export function parseHash(hash: string): Route {
   if (!first) return { name: "home" };
   if (first === "register") return { name: "register" };
   if (first === "leaderboard") return { name: "leaderboard" };
-  if (first === "admin") return { name: "admin" };
+  if (first === CONFIG.adminPath) return { name: "admin" };
   if (first === "day" && second && /^\d+$/.test(second)) {
     const day = Number(second);
     if (day >= 1 && day <= 12) return { name: "day", day, tab: third ?? "story" };
@@ -28,6 +29,7 @@ export function href(route: Route): string {
     case "home": return "#/";
     case "day": return `#/day/${route.day}/${route.tab}`;
     case "notfound": return "#/";
+    case "admin": return `#/${CONFIG.adminPath}`;
     default: return `#/${route.name}`;
   }
 }

@@ -1,3 +1,4 @@
+import { CONFIG } from "../config";
 import type { AppState } from "../store";
 
 export function TopNav({ state, points, streak, onMenu }: { state: AppState; points: number; streak: number; onMenu: () => void }) {
@@ -15,7 +16,7 @@ export function TopNav({ state, points, streak, onMenu }: { state: AppState; poi
       </a>
       <div class="topnav-snow" aria-hidden="true" />
       <nav class="topnav-right" aria-label="Account">
-        {state.admin ? <a href="#/admin" class="topnav-admin">EXEC</a> : (
+        {state.admin ? <a href={`#/${CONFIG.adminPath}`} class="topnav-admin">EXEC</a> : (
           <>
             <span class="topnav-stat" title="Points">★ {points}</span>
             <span class="topnav-stat" title="On-time streak">🔥 {streak}</span>

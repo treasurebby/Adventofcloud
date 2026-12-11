@@ -44,7 +44,6 @@ export function SideNav({ statuses, activeDay, open, onClose }: {
         </ul>
         <div class="sidenav-foot">
           <a href="#/leaderboard" onClick={onClose}>Leaderboard</a>
-          <a href="#/admin" onClick={onClose}>Executive dashboard</a>
         </div>
       </nav>
     </>

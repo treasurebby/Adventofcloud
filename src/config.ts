@@ -35,6 +35,8 @@ export const CONFIG = {
   ] as DayConfig[],
   /** Visible in the app's code: it keeps casual users out, it is not real security. */
   adminPasscode: "santa-workshop-2026",
+  /** Private address of the executive dashboard: open #/<adminPath>. No link to it appears anywhere in the app; change it and share it only with executives. Like the passcode, it is in the app code, so it hides the page from normal users but is not real security. */
+  adminPath: "cu-exec-desk",
   passMarkPercent: 70,
   googleForm: {
     /** e.g. https://docs.google.com/forms/d/e/XXXX/formResponse . Empty = sync disabled. */
