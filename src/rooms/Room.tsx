@@ -60,9 +60,10 @@ export function RoomPage({ state, day, tab }: { state: AppState; day: number; ta
   const crumbs = [{ label: "Workshop", href: "#/" }, { label: `Day ${day}` }];
 
   const header = (
-    <header class="room-header" style={{ borderLeftColor: accent }}>
+    <header class="room-header" style={{ "--card-accent": accent }}>
       <Breadcrumbs items={crumbs} />
-      <h1>Day {day}: {cfg.title}</h1>
+      <p class="eyebrow">Day {String(day).padStart(2, "0")}</p>
+      <h1>{cfg.title}</h1>
     </header>
   );
 

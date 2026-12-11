@@ -27,7 +27,7 @@
   --color-card-border: #2c3550;
   --color-grid-line: rgba(255, 255, 255, 0.035);
   --grid-size: 40px;
-  --radius-card: 8px;
+  --radius-card: 2px;
 
   /* Text */
   --color-link: #b794ff;
@@ -76,7 +76,7 @@
   --space-xl: 32px;
 
   /* Effects */
-  --radius-pill: 999px;
+  --radius-pill: 2px;
   --pixel: 14px;
   --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.45);
   --scrim: rgba(5, 8, 15, 0.7);

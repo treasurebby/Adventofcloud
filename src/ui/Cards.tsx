@@ -6,7 +6,7 @@ export function Cards({ children, min = 260 }: { children: ComponentChildren; mi
 
 export function Card({ children, accent, class: cls }: { children: ComponentChildren; accent?: string; class?: string }) {
   return (
-    <section class={`card ${cls ?? ""}`} style={accent ? { borderTopColor: accent } : undefined}>
+    <section class={`card ${cls ?? ""}`} style={accent ? { "--card-accent": accent } : undefined}>
       {children}
     </section>
   );
