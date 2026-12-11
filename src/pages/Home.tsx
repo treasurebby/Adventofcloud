@@ -6,18 +6,17 @@ import { useNow } from "../hooks";
 import type { AppState } from "../store";
 import type { DayStatus } from "../unlock";
 import { nextUnlock } from "../unlock";
-import { Badge, type BadgeColor } from "../ui/Badge";
 import { Card, Cards } from "../ui/Cards";
 import { Countdown } from "../ui/Countdown";
 import { KeyValuePanel } from "../ui/KeyValuePanel";
 import { Bubble } from "../rooms/Room";
 
-const STATUS: Record<DayStatus, { text: string; color: BadgeColor }> = {
-  "locked-date": { text: "Locked", color: "grey" },
-  "locked-prev": { text: "Locked", color: "grey" },
-  available: { text: "Available", color: "blue" },
-  "in-progress": { text: "In progress", color: "orange" },
-  passed: { text: "Passed", color: "green" },
+const STATUS: Record<DayStatus, { text: string }> = {
+  "locked-date": { text: "Locked" },
+  "locked-prev": { text: "Locked" },
+  available: { text: "Available" },
+  "in-progress": { text: "In progress" },
+  passed: { text: "Passed" },
 };
 
 export function HomePage({ state, statuses }: { state: AppState; statuses: Record<number, DayStatus> }) {
@@ -50,11 +49,13 @@ export function HomePage({ state, statuses }: { state: AppState; statuses: Recor
         {CONFIG.days.map((d) => {
           const st = statuses[d.day] ?? "locked-date";
           return (
-            <a href={`#/day/${d.day}/story`} class={`day-card status-${st}`} key={d.day} style={{ borderTopColor: `var(--cat-${d.themeCategory})` }}>
-              <span class="day-num">Day {d.day}</span>
-              <strong>{d.title}</strong>
-              <span class="muted small">{new Date(d.unlockAt).toLocaleDateString("en-NG", { day: "numeric", month: "short", timeZone: CONFIG.timezone })}</span>
-              <Badge color={STATUS[st].color}>{STATUS[st].text}</Badge>
+            <a href={`#/day/${d.day}/story`} class={`day-card status-${st}`} key={d.day} style={{ "--day-color": `var(--cat-${d.themeCategory})` }}>
+              <span class="day-top">
+                <span class="day-big"><span class="sr-only">Day </span>{String(d.day).padStart(2, "0")}</span>
+                <span class="day-date">{new Date(d.unlockAt).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: CONFIG.timezone })}</span>
+              </span>
+              <strong class="day-title">{d.title}</strong>
+              <span class="day-status"><i aria-hidden="true" />{STATUS[st].text}</span>
             </a>
           );
         })}
