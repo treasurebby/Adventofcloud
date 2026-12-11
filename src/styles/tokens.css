@@ -83,6 +83,15 @@
   --snow: rgba(255, 255, 255, 0.85);
   --snow-opacity: 0.45;
 
+  /* Characters (sticker style) */
+  --char-ink: #1d1433;
+  --char-white: #ffffff;
+  --char-cheek: #ff7eb6;
+  --char-hat: #e23b4a;
+  --char-cloudy: #9d6bff;
+  --char-cloudy-light: #c9a8ff;
+  --char-shadow: rgba(0, 0, 0, 0.35);
+
   /* Layout */
   --content-max: 1080px;
   --topnav-height: 52px;
