@@ -2,6 +2,7 @@ import { CharacterBase, type CharacterDef, type Expression } from "./CharacterBa
 import { cloudy } from "./cloudy";
 import { day1Characters } from "./day1";
 import { day2Characters } from "./day2";
+import { laterCharacters } from "./later";
 
 const W = "var(--color-text-on-dark)";
 
@@ -20,7 +21,7 @@ const ec2: CharacterDef = {
   ),
 };
 
-export const CHARACTERS: Record<string, CharacterDef> = { cloudy, ec2, ...day1Characters, ...day2Characters };
+export const CHARACTERS: Record<string, CharacterDef> = { cloudy, ec2, ...day1Characters, ...day2Characters, ...laterCharacters };
 
 export function Character({ id, expression, size }: { id: string; expression?: Expression; size?: number }) {
   const def = CHARACTERS[id] ?? cloudy;

@@ -1,0 +1,343 @@
+import type { DayContent } from "./types";
+
+export const day11: DayContent = {
+  day: 11,
+  story: {
+    title: "A Million Letters and No Time to Read Them",
+    paragraphs: [
+      "Over a million letters to Santa arrived this year as photos, emails and app messages, and they're piling up in S3. Mrs Claus wants to know which toys are trending by state, which letters sound upset, and whether a chatbot could answer the simple questions.",
+      "Your mission: turn the pile into a data lake you can query, stream live wishes as they arrive, build a dashboard, and let AI read the letters.",
+    ],
+    cloudy: [
+      "Welcome to the Data and AI Sleigh! Data is only useful when you can ask it questions.",
+      "First we collect and query data. Then we picture it. Then AI services help read text, see images and answer questions.",
+      "In the lab you'll ask an AI service to read the feeling in a letter to Santa.",
+    ],
+  },
+  services: [
+    {
+      id: "athena",
+      name: "Amazon Athena",
+      character: "athena",
+      job: "Runs SQL queries directly on files in S3, with no servers or database to load first.",
+      useWhen: "You have data files (CSV, JSON, Parquet) in S3 and want answers with SQL, now.",
+      avoidWhen: "Don't use it as the live database behind an app that writes one row at a time.",
+      example: "A telecom runs a SQL query in Athena over a year of call logs stored in S3 to find the busiest hours.",
+      info: "Athena reads table definitions from the AWS Glue Data Catalog and charges based on data scanned, so compressed columnar formats like Parquet and partitioning reduce cost. Check the Athena pricing page.",
+    },
+    {
+      id: "glue",
+      name: "AWS Glue",
+      character: "glue",
+      job: "Discovers, catalogues, cleans and transforms data (ETL) so other tools can use it.",
+      useWhen: "Data arrives messy from many sources and needs a schema, cleaning or format conversion.",
+      avoidWhen: "Don't hand-write a new script for every file just to learn what columns it has. Let a crawler find out.",
+      example: "A crawler scans a bank's daily CSV exports in S3, builds tables in the Data Catalog, and a Glue job converts them to Parquet.",
+      info: "Crawlers infer schemas and fill the Data Catalog. Glue jobs run ETL (extract, transform, load) using Spark or Python. Glue DataBrew offers visual data preparation.",
+    },
+    {
+      id: "kinesis",
+      name: "Amazon Kinesis",
+      character: "kinesis",
+      job: "Collects and processes streaming data in real time, such as clicks, app events or sensor readings.",
+      useWhen: "You need to act on data within seconds of it being created, not in tomorrow's batch.",
+      avoidWhen: "Don't use a stream for a daily file upload. S3 and batch processing are simpler.",
+      example: "A ride-hailing app streams driver locations through Kinesis to update the live map every few seconds.",
+      info: "Kinesis Data Streams holds records for consumers to process. Amazon Data Firehose loads streaming data into destinations such as S3 or Redshift with little setup.",
+    },
+    {
+      id: "quicksight",
+      name: "Amazon QuickSight",
+      character: "quicksight",
+      job: "Business intelligence dashboards and charts, shareable with people who don't write SQL.",
+      useWhen: "Managers need interactive dashboards on data from Athena, Redshift, RDS and more.",
+      avoidWhen: "Don't email screenshots of spreadsheets every Monday when a live dashboard would do.",
+      example: "A retail chain's QuickSight dashboard shows sales by Nigerian state, refreshed every morning.",
+      info: "QuickSight connects to many AWS and external sources and can add natural-language questions to dashboards. Check the QuickSight pricing page for user-based charges.",
+    },
+    {
+      id: "sagemaker",
+      name: "Amazon SageMaker AI",
+      character: "sagemaker",
+      job: "Build, train and deploy your own machine-learning models on managed infrastructure.",
+      useWhen: "You have your own data and need a custom model, such as fraud scoring for your specific customers.",
+      avoidWhen: "Don't train your own model for a common task, like reading text sentiment, when a ready-made AI service already does it.",
+      example: "A fintech trains a fraud-detection model on its own transaction history in SageMaker and serves it from an endpoint.",
+      info: "SageMaker provides notebooks, training jobs, hosted endpoints and tools for the whole machine-learning lifecycle.",
+    },
+    {
+      id: "bedrock",
+      name: "Amazon Bedrock",
+      character: "bedrock",
+      job: "Access to foundation models (large language and image models) from several providers through one API, for building generative AI apps.",
+      useWhen: "You want a chatbot, summariser or content generator without training a model from scratch.",
+      avoidWhen: "Don't paste private customer data into prompts without checking your organisation's data rules.",
+      example: "A university builds a helpdesk chatbot on Bedrock that answers questions using its own course handbook.",
+      info: "Bedrock offers models from Amazon and other providers. Knowledge Bases connect models to your documents (retrieval-augmented generation), and Guardrails filter harmful content. Model availability differs by Region.",
+    },
+    {
+      id: "ai-services",
+      name: "Ready-made AI services (Rekognition, Comprehend and more)",
+      character: "rekognition",
+      job: "Pre-trained AI you call with an API: Rekognition for images, Comprehend for text, Textract for documents, Transcribe for speech, Translate for languages.",
+      useWhen: "Your task is a common one, such as reading text from a scanned form or detecting the sentiment of a review.",
+      avoidWhen: "Don't build and train a custom model when one of these already does the job.",
+      example: "A bank uses Textract to read details from scanned account-opening forms and Comprehend to flag angry complaint emails.",
+      info: "No machine-learning experience is needed: send data, get results. Check each service's pricing page, and Region availability, before you build.",
+    },
+  ],
+  showdown: {
+    intro: "The Data and AI family turns raw data into answers. Each one does a different step.",
+    factors: ["Step in the journey", "Input", "Output"],
+    rows: [
+      { serviceId: "kinesis", values: ["Collect live", "Events as they happen", "A stream for processing or storage"] },
+      { serviceId: "glue", values: ["Catalogue and clean", "Messy files", "Tables and tidy data"] },
+      { serviceId: "athena", values: ["Query", "Files in S3", "SQL results"] },
+      { serviceId: "quicksight", values: ["Visualise", "Query results", "Dashboards"] },
+      { serviceId: "sagemaker", values: ["Build custom ML", "Your training data", "Your own model"] },
+      { serviceId: "bedrock", values: ["Generate with AI", "Prompts and documents", "Answers, summaries, content"] },
+      { serviceId: "ai-services", values: ["Ready-made AI", "Images, text, speech", "Labels, sentiment, text"] },
+    ],
+    scene: {
+      title: "The Letter Room: A Million Letters by Christmas Eve",
+      setting: "Mrs Claus asks the family how to read every letter in time.",
+      lines: [
+        { serviceId: "kinesis", text: "New wishes from the app reach me in seconds, and I deliver them straight into S3." },
+        { serviceId: "glue", text: "I'll crawl the pile and build tables, so everyone knows what the columns mean." },
+        { serviceId: "athena", text: "Then a single SQL query tells you the top toys in each state." },
+        { serviceId: "ai-services", text: "And Comprehend reads the feelings, so the sad letters get a reply first." },
+      ],
+      verdict: "Verdict: stream it, catalogue it, query it, picture it, and let the right AI service read what humans can't get through in time.",
+    },
+  },
+  puzzles: [
+    {
+      id: "d11-athena",
+      type: "scenario",
+      points: 10,
+      prompt: "A telecom has a year of call-record CSV files in S3. An analyst needs one SQL answer today, and nobody wants to load a database first. What fits best?",
+      options: [
+        { id: "a", text: "Amazon Athena, querying the files where they are." },
+        { id: "b", text: "Copy every file into DynamoDB, then scan it." },
+        { id: "c", text: "Download all the files to a laptop and open them in a spreadsheet." },
+        { id: "d", text: "Amazon Kinesis." },
+      ],
+      answerId: "a",
+      hint: "Query files in place, with SQL, without servers.",
+      explanation: "Athena runs SQL directly over files in S3 with nothing to load or manage. DynamoDB is a key-value database, and scanning it for analytics is slow and wasteful. A laptop spreadsheet can't handle a year of call records. Kinesis is for live streams, not querying files that already exist.",
+    },
+    {
+      id: "d11-custom-vs-ready",
+      type: "scenario",
+      points: 10,
+      prompt: "A bank wants to know whether each complaint email sounds positive, negative or neutral. It has no machine-learning team. What should it use?",
+      options: [
+        { id: "a", text: "Amazon Comprehend's sentiment detection." },
+        { id: "b", text: "Train a new model from scratch in SageMaker." },
+        { id: "c", text: "Amazon Rekognition." },
+        { id: "d", text: "Amazon Athena." },
+      ],
+      answerId: "a",
+      hint: "This is a very common text task with a ready-made service.",
+      explanation: "Comprehend detects sentiment in text with a single API call, no ML expertise needed. Training a custom model is far more work for a solved problem. Rekognition analyses images and video. Athena queries data but doesn't understand feelings.",
+    },
+    {
+      id: "d11-match",
+      type: "match",
+      points: 12,
+      prompt: "Match each service to the job it fits best.",
+      pairs: [
+        { id: "kinesis", service: "Amazon Kinesis", scenario: "Update the live map with driver locations every few seconds." },
+        { id: "glue", service: "AWS Glue", scenario: "Discover what columns are in thousands of messy CSV files and convert them to Parquet." },
+        { id: "qs", service: "Amazon QuickSight", scenario: "Give managers an interactive sales dashboard by state, without writing SQL." },
+        { id: "bedrock", service: "Amazon Bedrock", scenario: "Build a chatbot that answers students' questions from the course handbook." },
+      ],
+      hint: "Live stream, data clean-up, pictures for managers, and generative AI.",
+      explanation: "Kinesis handles real-time streams. Glue catalogues and transforms data. QuickSight builds dashboards for non-technical users. Bedrock provides foundation models for generative apps like chatbots.",
+    },
+    {
+      id: "d11-spot",
+      type: "spot-mistake",
+      points: 10,
+      prompt: "Here is the letters data pipeline. One choice is the wrong tool for the job. Tap it.",
+      hotspots: [
+        { id: "app", label: "Letters app", x: 70, y: 60 },
+        { id: "fh", label: "Firehose to S3", x: 230, y: 60 },
+        { id: "s3", label: "S3 data lake", x: 400, y: 60 },
+        { id: "crawler", label: "Glue crawler", x: 400, y: 200 },
+        { id: "sm", label: "Custom model to read sentiment", x: 70, y: 200 },
+        { id: "athena", label: "Athena queries", x: 230, y: 200 },
+      ],
+      links: [["app", "fh"], ["fh", "s3"], ["s3", "crawler"], ["crawler", "athena"], ["s3", "sm"]],
+      wrongHotspotId: "sm",
+      hint: "Is there a ready-made service for reading the feeling in text?",
+      explanation: "Training a custom SageMaker model just to detect sentiment is unnecessary work: Comprehend already does it. Firehose to S3, a Glue crawler and Athena queries form a classic, sensible data-lake pipeline.",
+    },
+    {
+      id: "d11-order",
+      type: "order",
+      points: 10,
+      prompt: "Put the letters data journey in order, from arrival to Mrs Claus's dashboard.",
+      steps: [
+        "Wishes stream in from the app through Kinesis Data Firehose.",
+        "Firehose stores them as files in the S3 data lake.",
+        "A Glue crawler catalogues the files as tables.",
+        "Athena runs SQL to count top toys by state.",
+        "QuickSight shows the results on a dashboard.",
+      ],
+      hint: "Collect, store, catalogue, query, show.",
+      explanation: "Data has to be collected and stored before it can be catalogued. Once there are tables, Athena can query them, and QuickSight visualises the query results.",
+    },
+    {
+      id: "d11-snippet",
+      type: "snippet",
+      points: 10,
+      prompt: "Complete the Athena query that finds the five most-wished-for toys.",
+      template: `SELECT toy, COUNT(*) AS wishes
+FROM letters
+GROUP BY toy
+ORDER BY wishes {{direction}}
+{{limit}} 5;`,
+      blanks: [
+        { id: "direction", accepted: ["DESC", "desc"] },
+        { id: "limit", accepted: ["LIMIT", "limit"] },
+      ],
+      hint: "The biggest numbers should come first, and you only want five rows.",
+      explanation: "ORDER BY wishes DESC sorts from most to fewest, and LIMIT 5 returns only the top five rows. ASC would show the least popular toys first.",
+    },
+    {
+      id: "d11-responsible",
+      type: "scenario",
+      points: 10,
+      prompt: "The team wants the Bedrock chatbot to answer only from the official handbook and to refuse harmful requests. What should they use?",
+      options: [
+        { id: "a", text: "A Bedrock Knowledge Base with the handbook, plus Bedrock Guardrails." },
+        { id: "b", text: "A bigger model with no extra setup." },
+        { id: "c", text: "Amazon Kinesis." },
+        { id: "d", text: "Copy the handbook into every prompt and hope." },
+      ],
+      answerId: "a",
+      hint: "One feature connects your documents. Another filters content.",
+      explanation: "Knowledge Bases ground answers in your own documents (retrieval-augmented generation), and Guardrails filter harmful or off-topic content. A bigger model alone still invents answers. Kinesis streams data. Pasting the whole handbook every time is costly and unreliable.",
+    },
+    {
+      id: "d11-boss",
+      type: "boss",
+      points: 20,
+      prompt: "MINI BOSS: Christmas Eve analytics. Mrs Claus needs the top toys by state from a million stored letters, and a quick way to find upset children's letters.",
+      hint: "One step queries the stored data. The other reads the feelings.",
+      explanation: "Athena queries the letters in S3 with SQL, using tables a Glue crawler built, so there's no database to load. Comprehend detects negative sentiment, so upset letters can be answered first. Reading a million letters by hand, or training a model from scratch overnight, won't make Christmas Eve.",
+      parts: [
+        {
+          id: "d11-boss-a",
+          type: "scenario",
+          points: 0,
+          prompt: "How do you get the top toys by state from the stored letters?",
+          options: [
+            { id: "a", text: "Catalogue them with a Glue crawler and query with Athena." },
+            { id: "b", text: "Ask the elves to count by hand." },
+            { id: "c", text: "Use Rekognition." },
+            { id: "d", text: "Move them all to Glacier Deep Archive first." },
+          ],
+          answerId: "a",
+          explanation: "Catalogue, then query in place.",
+        },
+        {
+          id: "d11-boss-b",
+          type: "scenario",
+          points: 0,
+          prompt: "How do you find the upset letters quickly?",
+          options: [
+            { id: "a", text: "Run Amazon Comprehend sentiment detection on the letter text." },
+            { id: "b", text: "Train a model from scratch tonight." },
+            { id: "c", text: "Sort them by length." },
+            { id: "d", text: "Use QuickSight to read them." },
+          ],
+          answerId: "a",
+          explanation: "Comprehend reads sentiment out of the box.",
+        },
+      ],
+    },
+  ],
+  lab: {
+    title: "Lab: Let AI read a letter to Santa",
+    intro: "You'll use Amazon Comprehend's real-time analysis in the console to detect the language and sentiment of a short letter.",
+    safety: "Comprehend charges per amount of text analysed, and prices change. Read the current AWS Free Tier and Comprehend pricing pages on aws.amazon.com first, analyse only a few short texts, and remember you are responsible for your account. Don't paste anyone's personal information.",
+    steps: [
+      { text: "Sign in as your admin identity. Choose a Region where Amazon Comprehend is available (for example Europe (London)) and open Comprehend.", expect: "The Comprehend console." },
+      { text: "Open Real-time analysis. Choose the built-in analysis type.", expect: "A text box for input." },
+      { text: "Paste a short letter you write yourself, for example: 'Dear Santa, I was so sad when my bicycle broke, but I am excited to fix it with Daddy!'", expect: "Your text in the box." },
+      { text: "Choose Analyze. Open the Sentiment tab and note the main sentiment.", expect: "POSITIVE, NEGATIVE, NEUTRAL or MIXED." },
+      { text: "Open the Language tab and note the detected language code.", expect: "A code such as en." },
+      { text: "Open the Entities or Key phrases tab and note one phrase Comprehend picked out.", expect: "A phrase like 'my bicycle'." },
+    ],
+    cleanup: [
+      "Nothing was created. Real-time analysis doesn't store resources, so just close the page.",
+      "Don't leave any custom Comprehend endpoints or jobs running (you didn't create any today).",
+    ],
+    verify: [
+      { id: "sentiment", label: "The main sentiment", help: "One word, in capitals.", pattern: "^(POSITIVE|NEGATIVE|NEUTRAL|MIXED)$", example: "MIXED" },
+      { id: "language", label: "The detected language code", help: "Two or more lower-case letters, such as en.", pattern: "^[a-z]{2,3}(-[A-Za-z]{2,4})?$", example: "en" },
+      { id: "phrase", label: "One key phrase or entity it found", help: "Copied from the results.", pattern: "^.{2,60}$", example: "my bicycle" },
+    ],
+    trackB: {
+      intro: "No account today? An elf ran a query and a sentiment check. Interpret the results.",
+      exhibitTitle: "Athena query and Comprehend output",
+      exhibit: `Athena: SELECT state, toy, COUNT(*) AS wishes FROM letters
+        GROUP BY state, toy ORDER BY wishes DESC LIMIT 3;
+state    toy            wishes
+Lagos    Robot kit      18,204
+Kano     Football       15,977
+Rivers   Drawing tablet 12,350
+(Data scanned: 2.1 GB   Run time: 4.2 s)
+
+Comprehend detect-sentiment, letter #88213:
+"My brother is sick and I just want him home for Christmas."
+{ "Sentiment": "NEGATIVE",
+  "SentimentScore": { "Positive": 0.01, "Negative": 0.93, "Neutral": 0.05, "Mixed": 0.01 } }`,
+      questions: [
+        {
+          id: "top",
+          prompt: "Which state-and-toy pair had the most wishes?",
+          options: [
+            { id: "a", text: "Lagos, Robot kit." },
+            { id: "b", text: "Kano, Football." },
+            { id: "c", text: "Rivers, Drawing tablet." },
+          ],
+          answerId: "a",
+          explanation: "The query is sorted DESC, so the first row (18,204) is the highest.",
+        },
+        {
+          id: "cost",
+          prompt: "Athena scanned 2.1 GB. How could the elves make the same query scan less data?",
+          options: [
+            { id: "a", text: "Store the letters as compressed Parquet and partition by state." },
+            { id: "b", text: "Run the query twice." },
+            { id: "c", text: "Use a longer table name." },
+          ],
+          answerId: "a",
+          explanation: "Columnar, compressed formats and partitions mean Athena reads less data.",
+        },
+        {
+          id: "sad",
+          prompt: "What should happen with letter #88213?",
+          options: [
+            { id: "a", text: "Flag it for a caring human reply first, since sentiment is strongly negative." },
+            { id: "b", text: "Ignore it because it doesn't name a toy." },
+            { id: "c", text: "Delete it." },
+          ],
+          answerId: "a",
+          explanation: "Negative at 0.93 is a strong signal. AI helps find it, and a human responds with care.",
+        },
+      ],
+    },
+  },
+  glossary: [
+    { term: "Data lake", text: "A central store, usually S3, holding raw and processed data in many formats." },
+    { term: "ETL", text: "Extract, transform, load: moving data and cleaning it on the way." },
+    { term: "Streaming data", text: "Data that arrives continuously and is processed within seconds." },
+    { term: "Parquet", text: "A compressed, column-based file format that's fast and cheap to query." },
+    { term: "Foundation model", text: "A large pre-trained AI model that can be used for many tasks." },
+    { term: "Sentiment analysis", text: "Detecting whether text sounds positive, negative, neutral or mixed." },
+  ],
+};

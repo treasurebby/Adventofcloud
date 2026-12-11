@@ -4,6 +4,7 @@ import { allContent } from "../src/content";
 import type { PartPuzzle, Puzzle } from "../src/content/types";
 import { CHARACTERS } from "../src/characters";
 import { BADGES } from "../src/badges";
+import { wrapLabel } from "../src/puzzles/SpotMistake";
 
 const content = allContent();
 const flat = (p: Puzzle): Puzzle[] => (p.type === "boss" ? [p, ...p.parts] : [p]);
@@ -89,6 +90,32 @@ describe("content validation", () => {
       });
     });
   }
+
+  it("diagram labels fit their boxes (at most 2 lines of 19 characters)", () => {
+    const bad = allPuzzles.flatMap((p) => (p.type === "spot-mistake" ? p.hotspots : []))
+      .filter((h) => { const l = wrapLabel(h.label); return l.length > 2 || l.some((x) => x.length > 19); })
+      .map((h) => h.label);
+    expect(bad).toEqual([]);
+  });
+
+  it("diagram lines never run behind another box", () => {
+    const bad: string[] = [];
+    for (const p of allPuzzles) {
+      if (p.type !== "spot-mistake") continue;
+      for (const [a, b] of p.links) {
+        const A = p.hotspots.find((h) => h.id === a), B = p.hotspots.find((h) => h.id === b);
+        if (!A || !B) { bad.push(`${p.id}: ${a}-${b} missing`); continue; }
+        for (const h of p.hotspots) {
+          if (h === A || h === B) continue;
+          for (let t = 0; t <= 1; t += 0.01) {
+            const x = A.x + (B.x - A.x) * t, y = A.y + (B.y - A.y) * t;
+            if (Math.abs(x - h.x) < 68 && Math.abs(y - h.y) < 22) { bad.push(`${p.id}: ${a}-${b} crosses ${h.id}`); break; }
+          }
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
 
   it("every badge has artwork", () => {
     for (const b of BADGES) expect(CHARACTERS[b.character], b.id).toBeDefined();

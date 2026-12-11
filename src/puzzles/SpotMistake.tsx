@@ -1,7 +1,18 @@
 import type { SpotMistakePuzzle } from "../content/types";
 
-const BW = 112;
-const BH = 40;
+const BW = 136;
+const BH = 44;
+const LINE_CHARS = 19;
+
+/** Split a label into at most two lines so it fits inside its box. */
+export function wrapLabel(label: string): string[] {
+  if (label.length <= LINE_CHARS) return [label];
+  const words = label.split(" ");
+  let first = "";
+  while (words.length && (first + " " + words[0]).trim().length <= LINE_CHARS) first = (first + " " + words.shift()).trim();
+  if (!first) first = words.shift() ?? "";
+  return [first, words.join(" ")].filter(Boolean);
+}
 
 export function SpotMistake({ p, value, onChange, locked }: { p: SpotMistakePuzzle; value: unknown; onChange: (v: string) => void; locked: boolean }) {
   const pos = (id: string) => p.hotspots.find((h) => h.id === id);
@@ -28,8 +39,12 @@ export function SpotMistake({ p, value, onChange, locked }: { p: SpotMistakePuzz
               onClick={pick}
               onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), pick())}
             >
-              <rect x={h.x - BW / 2} y={h.y - BH / 2} width={BW} height={BH} rx="6" />
-              <text x={h.x} y={h.y + 4} text-anchor="middle">{h.label}</text>
+              <rect x={h.x - BW / 2} y={h.y - BH / 2} width={BW} height={BH} rx="2" />
+              <text x={h.x} y={h.y} text-anchor="middle">
+                {wrapLabel(h.label).map((line, i, all) => (
+                  <tspan key={i} x={h.x} dy={i === 0 ? (all.length === 1 ? 4 : -3) : 14}>{line}</tspan>
+                ))}
+              </text>
             </g>
           );
         })}
