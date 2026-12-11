@@ -1,0 +1,91 @@
+/* Every design value lives here and nowhere else.
+   Theme: AWS Student Builder Group, Covenant University (purple, dark grid, pixel accents). */
+:root {
+  color-scheme: dark;
+
+  /* Brand */
+  --color-brand: #8c4fff;          /* Builder purple */
+  --color-brand-strong: #a879ff;
+  --color-brand-soft: rgba(140, 79, 255, 0.16);
+  --pixel-purple: #a855f7;
+  --pixel-orange: #ff9900;
+  --pixel-green: #1ee38a;
+  --pixel-cyan: #3db8ff;
+  --pixel-pink: #ff4fd8;
+
+  /* Shell */
+  --color-nav-bg: #0b0f19;
+  --color-accent: #a879ff;
+  --color-button-primary: #8c4fff;
+  --color-button-primary-hover: #a879ff;
+  --color-button-primary-text: #ffffff;
+
+  /* Surfaces */
+  --color-page-bg: #111622;
+  --color-card-bg: #171d2b;
+  --color-raised-bg: #1f2638;
+  --color-card-border: #2c3550;
+  --color-grid-line: rgba(255, 255, 255, 0.035);
+  --grid-size: 40px;
+  --radius-card: 8px;
+
+  /* Text */
+  --color-link: #b794ff;
+  --color-text: #eef0f7;
+  --color-text-muted: #a1aac2;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-bright: #0b0f19;
+
+  /* Status: backgrounds (white text) and foregrounds (on dark surfaces) */
+  --color-success: #0f8a48;
+  --color-error: #c5303a;
+  --color-warning: #ff9900;
+  --color-info: #5b3fd1;
+  --color-success-fg: #3ddc84;
+  --color-error-fg: #ff7a80;
+
+  /* AWS category colours (each day's theme) */
+  --cat-compute: #ed7100;
+  --cat-storage: #7aa116;
+  --cat-database: #c925d1;
+  --cat-devtools: #c925d1;
+  --cat-networking: #8c4fff;
+  --cat-serverless: #8c4fff;
+  --cat-analytics: #8c4fff;
+  --cat-security: #dd344c;
+  --cat-aiml: #01a88d;
+  --cat-integration: #e7157b;
+  --cat-management: #e7157b;
+
+  /* Type */
+  --font-family: "Inter", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "JetBrains Mono", "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --font-size-body: 15px;
+  --font-size-small: 12px;
+  --font-size-h1: 28px;
+  --font-size-h2: 20px;
+  --font-size-h3: 16px;
+  --font-size-stat: 32px;
+  --line-height: 1.55;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 32px;
+
+  /* Effects */
+  --radius-pill: 999px;
+  --pixel: 14px;
+  --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --scrim: rgba(5, 8, 15, 0.7);
+  --snow: rgba(255, 255, 255, 0.85);
+  --snow-opacity: 0.45;
+
+  /* Layout */
+  --content-max: 1080px;
+  --topnav-height: 52px;
+  --sidenav-width: 240px;
+  --helppanel-width: 300px;
+}
