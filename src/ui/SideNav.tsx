@@ -43,6 +43,7 @@ export function SideNav({ statuses, activeDay, open, onClose }: {
           })}
         </ul>
         <div class="sidenav-foot">
+          <a href="#/profile" onClick={onClose}>My profile</a>
           <a href="#/leaderboard" onClick={onClose}>Leaderboard</a>
         </div>
       </nav>

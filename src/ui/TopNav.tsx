@@ -23,7 +23,7 @@ export function TopNav({ state, points, streak, onMenu }: { state: AppState; poi
           </>
         )}
         <a href="#/leaderboard" class="topnav-link">Leaderboard</a>
-        {state.profile && <span class="topnav-user">{state.profile.name}</span>}
+        {state.profile && <a href="#/profile" class="topnav-user" title="My profile">{state.profile.name}</a>}
       </nav>
     </header>
   );

@@ -16,6 +16,7 @@ import { Badge } from "../ui/Badge";
 import { Breadcrumbs } from "../ui/Breadcrumbs";
 import { Button } from "../ui/Button";
 import { Card, Cards } from "../ui/Cards";
+import { ShareCard } from "../ui/ShareCard";
 import { Countdown } from "../ui/Countdown";
 import { Flashbar } from "../ui/Flashbar";
 import { InfoLink, openHelp } from "../ui/HelpPanel";
@@ -248,7 +249,10 @@ function CompleteTab({ state, c }: { state: AppState; c: DayContent }) {
           <h3>New badge{fresh.length > 1 ? "s" : ""}!</h3>
           <div class="badge-grid">
             {fresh.map((b) => (
-              <div class="badge-tile" key={b.id}><Character id={b.character} expression="celebrating" size={72} /><strong>{b.name}</strong><span class="muted small">{b.description}</span></div>
+              <div class="badge-tile" key={b.id}>
+                <Character id={b.character} expression="celebrating" size={72} /><strong>{b.name}</strong><span class="muted small">{b.description}</span>
+                {!state.admin && <ShareCard character={b.character} label="Share badge" filename={`advent-of-cloud-${b.id}.png`} caption={`I earned the ${b.name} badge in Advent of Cloud 2026, a 12-day AWS challenge by the AWS Student Builder Group, Covenant University. ${CONFIG.hashtag} ${url}`} spec={{ kicker: "Badge earned", title: b.name, body: b.description, name: state.profile?.name ?? "Builder" }} />}
+              </div>
             ))}
           </div>
         </Card>
@@ -256,8 +260,16 @@ function CompleteTab({ state, c }: { state: AppState; c: DayContent }) {
       <Card>
         <h3>Share it</h3>
         <p class="share-msg">{msg}</p>
+        {!state.admin && (
+          <ShareCard
+            character={c.services[0]?.character ?? "cloudy"}
+            filename={`advent-of-cloud-day-${c.day}.png`}
+            caption={msg}
+            spec={{ kicker: `Day ${c.day} of 12 complete`, title: dayConfig(c.day)?.title ?? `Day ${c.day}`, body: `${d.pass.percent}% on the puzzles${d.pass.onTime ? ", finished on time" : ""}.`, figures: [[String(pts), "points"], [String(d.pass.streak), "day streak"]], name: state.profile?.name ?? "Builder" }}
+          />
+        )}
         <div class="row">
-          <a class="btn btn-primary" href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+          <a class="btn" href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
           <Button onClick={() => navigator.clipboard?.writeText(msg).then(() => setCopied(true), () => setCopied(false))}>
             {copied ? "Copied" : "Copy message"}
           </Button>

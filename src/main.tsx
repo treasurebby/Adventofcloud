@@ -8,6 +8,7 @@ import { useNow, useStore } from "./hooks";
 import { AdminPage, setAdmin } from "./pages/Admin";
 import { HomePage } from "./pages/Home";
 import { LeaderboardPage } from "./pages/Leaderboard";
+import { ProfilePage } from "./pages/Profile";
 import { RegisterPage } from "./pages/Register";
 import { RoomPage } from "./rooms/Room";
 import { useRoute } from "./router";
@@ -40,6 +41,7 @@ function App() {
   if (needsProfile) page = <RegisterPage />;
   else if (route.name === "day") page = <RoomPage key={route.day} state={state} day={route.day} tab={route.tab} />;
   else if (route.name === "leaderboard") page = <LeaderboardPage state={state} />;
+  else if (route.name === "profile") page = <ProfilePage state={state} statuses={statuses} />;
   else if (route.name === "admin") page = <AdminPage state={state} />;
   else page = <HomePage state={state} statuses={statuses} />;
 

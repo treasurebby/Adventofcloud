@@ -7,6 +7,7 @@ export type Route =
   | { name: "register" }
   | { name: "day"; day: number; tab: string }
   | { name: "leaderboard" }
+  | { name: "profile" }
   | { name: "admin" }
   | { name: "notfound" };
 
@@ -16,6 +17,7 @@ export function parseHash(hash: string): Route {
   if (!first) return { name: "home" };
   if (first === "register") return { name: "register" };
   if (first === "leaderboard") return { name: "leaderboard" };
+  if (first === "profile") return { name: "profile" };
   if (first === CONFIG.adminPath) return { name: "admin" };
   if (first === "day" && second && /^\d+$/.test(second)) {
     const day = Number(second);
