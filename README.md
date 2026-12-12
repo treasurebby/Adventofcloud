@@ -46,7 +46,7 @@ Do these steps in order. Steps 1 to 4 take about 30 minutes. Until they are done
 ### 1. Create the Google Form
 
 1. Go to forms.google.com and create a blank form called **Advent of Cloud events**.
-2. In **Settings**, turn **off** "Collect email addresses", turn **off** "Limit to 1 response" and any "Restrict to users inâ€¦" option. Responses must be open to anyone with the link.
+2. In **Settings**, turn **off** "Collect email addresses", turn **off** "Limit to 1 response" and any "Restrict to users in…" option. Responses must be open to anyone with the link.
 3. Add **16 Short answer questions**, **in exactly this order**, with exactly these titles. Make none of them required.
 
    | # | Question title | # | Question title |
@@ -60,8 +60,8 @@ Do these steps in order. Steps 1 to 4 take about 30 minutes. Until they are done
    | 7 | dayScorePercent | 15 | progressCode |
    | 8 | hintsUsed | 16 | day12Submission |
 
-4. **Get each `entry.NNN` id:** click the â‹® menu (top right), then **Get pre-filled link**. In each box type the question's own title (type `participantId` in the participantId box, `name` in the name box, and so on). Click **Get link**, then **Copy link**, and paste it somewhere you can read it. It looks like:
-   `â€¦/viewform?usp=pp_url&entry.1234567890=participantId&entry.987654321=name&â€¦`
+4. **Get each `entry.NNN` id:** click the ⋮ menu (top right), then **Get pre-filled link**. In each box type the question's own title (type `participantId` in the participantId box, `name` in the name box, and so on). Click **Get link**, then **Copy link**, and paste it somewhere you can read it. It looks like:
+   `…/viewform?usp=pp_url&entry.1234567890=participantId&entry.987654321=name&…`
    Each `entry.NUMBER=title` pair tells you the id for that field.
 5. **Get the submit URL:** copy the form's normal link (`https://docs.google.com/forms/d/e/LONG_ID/viewform`) and change the ending `viewform` to `formResponse`.
 
@@ -69,9 +69,9 @@ Do these steps in order. Steps 1 to 4 take about 30 minutes. Until they are done
 
 In the Form, open **Responses**, then **Link to Sheets**, then create a new spreadsheet. It gets a tab called **Form Responses 1** with these columns:
 
-`A Timestamp Â· B participantId Â· C name Â· D matric Â· E phone Â· F event Â· G day Â· H dayScorePercent Â· I hintsUsed Â· J track Â· K onTime Â· L totalPoints Â· M streak Â· N daysPassed Â· O badgeCount Â· P progressCode Â· Q day12Submission`
+`A Timestamp · B participantId · C name · D matric · E phone · F event · G day · H dayScorePercent · I hintsUsed · J track · K onTime · L totalPoints · M streak · N daysPassed · O badgeCount · P progressCode · Q day12Submission`
 
-âš ï¸ **This tab is private.** It holds names, matric numbers and phone numbers. Never publish it and never share the sheet publicly. Each row is one event (`register`, `pass`, `sync` or `day12_submit`), so it works as an activity log you can filter.
+⚠️ **This tab is private.** It holds names, matric numbers and phone numbers. Never publish it and never share the sheet publicly. Each row is one event (`register`, `pass`, `sync` or `day12_submit`), so it works as an activity log you can filter.
 
 ### 3. Add the Tracker and Leaderboard tabs
 
@@ -86,7 +86,7 @@ Add two tabs with the **+** at the bottom of the sheet. Paste each formula into 
 - **I1 to T1**: type the numbers `1` to `12` (one per cell). These are the day columns.
 - **I2**, then drag it across to T2 and down as far as you need:
   ```
-  =IF($A2="","",IF(COUNTIFS('Form Responses 1'!$B:$B,$A2,'Form Responses 1'!$F:$F,"pass",'Form Responses 1'!$G:$G,I$1)>0,"âœ“",""))
+  =IF($A2="","",IF(COUNTIFS('Form Responses 1'!$B:$B,$A2,'Form Responses 1'!$F:$F,"pass",'Form Responses 1'!$G:$G,I$1)>0,"✓",""))
   ```
 - **U1**: `No activity 2+ days`. **U2**, dragged down:
   ```
@@ -99,7 +99,7 @@ Add two tabs with the **+** at the bottom of the sheet. Paste each formula into 
   | row 1 | Total registered | `=IFERROR(COUNTA(UNIQUE(FILTER('Form Responses 1'!B2:B,'Form Responses 1'!B2:B<>""))),0)` |
   | row 2 | Active in last 24h | `=IFERROR(COUNTA(UNIQUE(FILTER('Form Responses 1'!B2:B,'Form Responses 1'!A2:A>=NOW()-1))),0)` |
   | row 3 | Passed Day 1 | `=COUNTUNIQUEIFS('Form Responses 1'!B:B,'Form Responses 1'!F:F,"pass",'Form Responses 1'!G:G,1)` |
-  | rows 4â€“14 | Passed Day 2 â€¦ Day 12 | Same formula as row 3, changing the last `1` to `2`, `3` â€¦ `12` |
+  | rows 4–14 | Passed Day 2 … Day 12 | Same formula as row 3, changing the last `1` to `2`, `3` … `12` |
   | row 15 | Finished Day 12 | `=COUNTUNIQUEIFS('Form Responses 1'!B:B,'Form Responses 1'!F:F,"pass",'Form Responses 1'!G:G,12)` |
 
 #### Leaderboard (public, name and score only)
@@ -120,11 +120,11 @@ googleForm: {
   formResponseUrl: "https://docs.google.com/forms/d/e/LONG_ID/formResponse",
   fields: {
     participantId: "entry.1234567890",   // from step 1.4
-    name: "entry.â€¦",
-    // â€¦all 16 fields
+    name: "entry.…",
+    // …all 16 fields
   },
 },
-leaderboardCsvUrl: "https://docs.google.com/spreadsheets/d/e/â€¦/pub?gid=â€¦&single=true&output=csv",
+leaderboardCsvUrl: "https://docs.google.com/spreadsheets/d/e/…/pub?gid=…&single=true&output=csv",
 ```
 
 The app only sends a field if its entry id is filled in. Sync stays off until `formResponseUrl`, `participantId` and `event` are all set.
@@ -167,12 +167,12 @@ Any static host works. The site only needs to answer requests with a normal `Dat
 
 ## How the rules work
 
-- **Unlocks:** Day N opens at midnight Lagos time on its date, and only after Day Nâˆ’1 is passed. Finishing early never opens the next day early. Missed days stay open for catching up.
+- **Unlocks:** Day N opens at midnight Lagos time on its date, and only after Day N−1 is passed. Finishing early never opens the next day early. Missed days stay open for catching up.
 - **Pass:** at least 70% of the day's puzzle points correct on the first try within one attempt, plus 2 of 3 lab items (Track A or Track B, equal credit).
-- **Points:** full points for a puzzle correct on the very first try. Half points (rounded down) for correct after a wrong answer or on any retake. âˆ’3 for a hint (never below 0). Only the best result per puzzle counts, so retakes cannot farm points. Lab: 10 per accepted item.
+- **Points:** full points for a puzzle correct on the very first try. Half points (rounded down) for correct after a wrong answer or on any retake. −3 for a hint (never below 0). Only the best result per puzzle counts, so retakes cannot farm points. Lab: 10 per accepted item.
 - **Time matters:**
   - Passing on the day's own Lagos date earns +25 and grows the streak.
-  - Each streak day multiplies puzzle and lab points (Ã—1.1 for a streak of 2, up to Ã—1.5).
+  - Each streak day multiplies puzzle and lab points (×1.1 for a streak of 2, up to ×1.5).
   - A late pass earns no bonus and breaks the streak. It starts again from 1 on the next on-time day.
   - Leaderboard ties go to whoever got there first.
 - **Day 12** counts as on time until `closesAt`, adds +100 on pass, and becomes read-only after closing.
