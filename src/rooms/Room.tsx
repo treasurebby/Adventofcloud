@@ -62,8 +62,7 @@ export function RoomPage({ state, day, tab }: { state: AppState; day: number; ta
   const header = (
     <header class="room-header" style={{ "--card-accent": accent }}>
       <Breadcrumbs items={crumbs} />
-      <p class="eyebrow">Day {String(day).padStart(2, "0")}</p>
-      <h1>{cfg.title}</h1>
+      <h1>Day {day}: {cfg.title}</h1>
     </header>
   );
 

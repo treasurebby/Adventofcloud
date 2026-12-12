@@ -109,8 +109,7 @@ function Dashboard() {
     <>
       <div class="dash-head">
         <div>
-          <p class="eyebrow">Executive dashboard</p>
-          <h1>Workshop <span class="brand-word">control room</span></h1>
+          <h1>Executive dashboard</h1>
         </div>
         <div class="row">
           <Button onClick={load}>Refresh data</Button>

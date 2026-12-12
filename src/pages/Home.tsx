@@ -27,8 +27,7 @@ export function HomePage({ state, statuses }: { state: AppState; statuses: Recor
     <div>
       <section class="hero">
         <div class="hero-text">
-          <p class="eyebrow">CU · AWS Student Builder Group</p>
-          <h1 class="hero-title">Santa's<br /><span class="brand-word">Cloud Workshop</span></h1>
+          <h1 class="hero-title">Santa’s<br /><span class="brand-word">Cloud Workshop</span></h1>
           <p class="hero-lead">The North Pole is moving to the cloud, and Santa needs builders. Each day a new room opens with a problem only AWS can solve.</p>
           {upcoming && <HeroCountdown day={upcoming.day} at={upcoming.at} />}
         </div>
@@ -50,7 +49,7 @@ export function HomePage({ state, statuses }: { state: AppState; statuses: Recor
           return (
             <a href={`#/day/${d.day}/story`} class={`day-card status-${st}`} key={d.day} style={{ "--day-color": `var(--cat-${d.themeCategory})` }}>
               <span class="day-top">
-                <span class="day-big"><span class="sr-only">Day </span>{String(d.day).padStart(2, "0")}</span>
+                <span class="day-big"><span class="sr-only">Day </span>{d.day}</span>
                 <span class="day-date">{new Date(d.unlockAt).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: CONFIG.timezone })}</span>
               </span>
               <strong class="day-title">{d.title}</strong>
@@ -79,7 +78,7 @@ function HeroCountdown({ day, at }: { day: number; at: number }) {
   const parts: [number, string][] = [[Math.floor(s / 86400), "days"], [Math.floor(s / 3600) % 24, "hrs"], [Math.floor(s / 60) % 60, "min"], [s % 60, "sec"]];
   return (
     <div class="hero-count">
-      <p class="eyebrow">Day {String(day).padStart(2, "0")} unlocks in</p>
+      <p class="count-label">Day {day} opens in</p>
       <div class="count-tiles" role="timer">
         {parts.map(([n, unit]) => (
           <span class="count-tile" key={unit}><b>{String(n).padStart(2, "0")}</b><small>{unit}</small></span>

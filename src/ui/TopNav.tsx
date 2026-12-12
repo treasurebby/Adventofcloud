@@ -11,7 +11,7 @@ export function TopNav({ state, points, streak, onMenu }: { state: AppState; poi
         </svg>
         <span class="topnav-title">
           <b>Advent of Cloud <span class="topnav-year">2026</span></b>
-          <span class="topnav-sub">AWS Student Builder Group · Covenant University</span>
+          <span class="topnav-sub">AWS Student Builder Group, Covenant University</span>
         </span>
       </a>
       <div class="topnav-snow" aria-hidden="true" />

@@ -7,6 +7,7 @@
   --color-brand: #8c4fff;          /* Builder purple */
   --color-brand-strong: #a879ff;
   --color-brand-soft: rgba(140, 79, 255, 0.16);
+  --color-highlight: #ff9900;       /* the one highlight idea: a terminal cursor block */
   --pixel-purple: #a855f7;
   --pixel-orange: #ff9900;
   --pixel-green: #1ee38a;
@@ -16,15 +17,16 @@
   /* Shell */
   --color-nav-bg: #0b0f19;
   --color-accent: #a879ff;
-  --color-button-primary: #8c4fff;
-  --color-button-primary-hover: #a879ff;
+  --color-button-primary: #8448ff;   /* white text 4.83:1 */
+  --color-button-primary-hover: #7a3dff; /* white text 5.33:1 */
   --color-button-primary-text: #ffffff;
 
   /* Surfaces */
   --color-page-bg: #111622;
   --color-card-bg: #171d2b;
   --color-raised-bg: #1f2638;
-  --color-card-border: #2c3550;
+  --color-card-border: #2c3550;     /* quiet card edge, decorative */
+  --color-control-border: #5f6b94;  /* form controls: 3.22:1 on card, 3.46:1 on page */
   --color-grid-line: rgba(255, 255, 255, 0.035);
   --grid-size: 40px;
   --radius-card: 2px;
@@ -37,7 +39,7 @@
   --color-text-on-bright: #0b0f19;
 
   /* Status: backgrounds (white text) and foregrounds (on dark surfaces) */
-  --color-success: #0f8a48;
+  --color-success: #0d7a3f;         /* white text 5.42:1 */
   --color-error: #c5303a;
   --color-warning: #ff9900;
   --color-info: #5b3fd1;
@@ -58,15 +60,17 @@
   --cat-management: #e7157b;
 
   /* Type */
-  --font-family: "Inter", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "JetBrains Mono", "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
-  --font-size-body: 15px;
-  --font-size-small: 12px;
-  --font-size-h1: 28px;
-  --font-size-h2: 20px;
-  --font-size-h3: 16px;
-  --font-size-stat: 32px;
-  --line-height: 1.55;
+  /* Atkinson Hyperlegible: drawn for readers with low vision, so letters like I, l and 1 never blur together on a phone.
+     JetBrains Mono: the terminal face builders already know, matching the pixel posters. Both self-hosted, OFL. */
+  --font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-display: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --font-size-body: 1.0625rem; /* 17px */
+  --font-size-small: 0.875rem; /* 14px */
+  --font-size-h1: 1.875rem; /* 30px */
+  --font-size-h2: 1.375rem; /* 22px */
+  --font-size-h3: 1.125rem; /* 18px */
+  --font-size-stat: 2rem;
+  --line-height: 1.5;
 
   /* Spacing */
   --space-xs: 4px;
@@ -74,6 +78,7 @@
   --space-m: 16px;
   --space-l: 24px;
   --space-xl: 32px;
+  --space-2xl: 48px;
 
   /* Effects */
   --radius-pill: 2px;
