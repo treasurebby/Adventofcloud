@@ -33,10 +33,11 @@ export const CONFIG = {
     { day: 11, id: "data-ai", title: "Data and AI Sleigh", themeCategory: "aiml", unlockAt: "2026-12-24T00:00:00+01:00" },
     { day: 12, id: "boss", title: "BOSS LEVEL: Save Christmas", themeCategory: "integration", unlockAt: "2026-12-25T00:00:00+01:00", closesAt: "2026-12-28T23:59:59+01:00" },
   ] as DayConfig[],
-  /** Visible in the app's code: it keeps casual users out, it is not real security. */
-  adminPasscode: "santa-workshop-2026",
-  /** Private address of the executive dashboard: open #/<adminPath>. No link to it appears anywhere in the app; change it and share it only with executives. Like the passcode, it is in the app code, so it hides the page from normal users but is not real security. */
-  adminPath: "cu-exec-desk",
+  /** Executive dashboard address and passcode come from .env (run `npm run exec-setup`), never from Git.
+      The dashboard opens at #/<adminPath>; no link to it appears in the app. Empty = dashboard off. */
+  adminPath: (import.meta.env.VITE_ADMIN_PATH ?? "").trim(),
+  /** SHA-256 fingerprint of the passcode, so the passcode itself is not in the site's code. */
+  adminPasscodeSha256: (import.meta.env.VITE_ADMIN_PASSCODE_SHA256 ?? "").trim().toLowerCase(),
   passMarkPercent: 70,
   googleForm: {
     /** e.g. https://docs.google.com/forms/d/e/XXXX/formResponse . Empty = sync disabled. */

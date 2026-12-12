@@ -11,14 +11,14 @@ export type Route =
   | { name: "admin" }
   | { name: "notfound" };
 
-export function parseHash(hash: string): Route {
+export function parseHash(hash: string, adminPath: string = CONFIG.adminPath): Route {
   const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const [first, second, third] = parts;
   if (!first) return { name: "home" };
   if (first === "register") return { name: "register" };
   if (first === "leaderboard") return { name: "leaderboard" };
   if (first === "profile") return { name: "profile" };
-  if (first === CONFIG.adminPath) return { name: "admin" };
+  if (adminPath && first === adminPath) return { name: "admin" };
   if (first === "day" && second && /^\d+$/.test(second)) {
     const day = Number(second);
     if (day >= 1 && day <= 12) return { name: "day", day, tab: third ?? "story" };

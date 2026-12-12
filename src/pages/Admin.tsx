@@ -2,6 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import { CONFIG } from "../config";
 import { getContent } from "../content";
 import { useNow } from "../hooks";
+import { passcodeMatches } from "../passcode";
 import { setState, type AppState } from "../store";
 import { fetchBoard, readProgressCode, syncConfigured, type BoardRow } from "../sync";
 import { formatCountdown } from "../time";
@@ -44,16 +45,17 @@ export function funnel(rows: BoardRow[]): number[] {
 function Login() {
   const [code, setCode] = useState("");
   const [wrong, setWrong] = useState(false);
+  const [busy, setBusy] = useState(false);
   return (
     <Card>
-      <form onSubmit={(e) => { e.preventDefault(); if (code === CONFIG.adminPasscode) { setAdmin(true); setWrong(false); } else setWrong(true); }}>
+      <form onSubmit={(e) => { e.preventDefault(); setBusy(true); passcodeMatches(code).then((ok) => { setWrong(!ok); if (ok) setAdmin(true); }, () => setWrong(true)).finally(() => setBusy(false)); }}>
         <p>For the executive team only. Opens the dashboard and lets you preview every room. Nothing you do in executive mode scores or reaches the leaderboard.</p>
         <div class="field">
           <label for="pass">Executive passcode</label>
           <input id="pass" type="password" autocomplete="off" value={code} onInput={(e) => setCode((e.target as HTMLInputElement).value)} />
         </div>
         {wrong && <p class="bad">That passcode is not right.</p>}
-        <Button variant="primary" type="submit">Open dashboard</Button>
+        <Button variant="primary" type="submit" disabled={busy}>{busy ? "Checking…" : "Open dashboard"}</Button>
       </form>
     </Card>
   );
@@ -101,7 +103,7 @@ function Dashboard() {
   const checks: [boolean, string][] = [
     [syncConfigured(), "Google Form sync is set up (config.ts → googleForm)"],
     [Boolean(CONFIG.leaderboardCsvUrl), "Public leaderboard CSV is set (config.ts → leaderboardCsvUrl)"],
-    [CONFIG.adminPasscode !== "santa-workshop-2026", "Executive passcode changed from the default"],
+    [/^[0-9a-f]{64}$/.test(CONFIG.adminPasscodeSha256), "Executive passcode set in .env (npm run exec-setup)"],
     [soon.length === 0, soon.length ? `Content missing for Day ${soon.map((d) => d.day).join(", ")} (opens within 48 hours)` : "Content ready for every room opening in the next 48 hours"],
   ];
 

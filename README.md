@@ -135,8 +135,18 @@ Also in `src/config.ts`:
 
 - `days[].unlockAt`: ISO time with `+01:00` (Lagos). Keep one day per day.
 - `days[11].closesAt`: when Day 12 becomes read-only.
-- `adminPasscode`: **change it before launch.** Anyone who reads the site's code can find it, so it keeps casual visitors out but is not real security.
+- The executive dashboard address and passcode are **not** in this file. See "Executive dashboard settings (.env)" below.
 - `passMarkPercent`, `hashtag`, `shareInvite`.
+
+### Executive dashboard settings (.env)
+
+The dashboard address and passcode live in a `.env` file that Git ignores, so they never reach the repository.
+
+- Run `npm run exec-setup` once. It writes `.env` with a random address and prints a random passcode **once**. Write it down and send both only to executives. To pick your own passcode (12+ characters): `npm run exec-setup -- --passcode "your phrase" --force`.
+- `.env` stores only a SHA-256 fingerprint of the passcode, so the passcode is not in the built site. The address is in the built site's code, so it hides the login from normal users but a determined person could find it; the passcode is the real lock. The worst an outsider could do with both is preview rooms early: no points, no personal data.
+- Each person who builds the site needs the same `.env`. Share it privately (not in the group chat, not in Git). Without it, the dashboard is switched off in that build.
+- Building on Netlify or Vercel from Git: add `VITE_ADMIN_PATH` and `VITE_ADMIN_PASSCODE_SHA256` as environment variables in the site settings. Netlify Drop uses your local build, so `.env` is enough.
+- After changing `.env`, rebuild and redeploy.
 
 ### 6. Add or edit a day
 
@@ -158,7 +168,7 @@ Any static host works. The site only needs to answer requests with a normal `Dat
 
 ### 8. Test before launch
 
-1. Open `#/cu-exec-desk` on the deployed site (for example `https://your-site.netlify.app/#/cu-exec-desk`) and enter the passcode. No link to this page appears anywhere in the app, so normal users never see the executive login. Change `adminPath` (and `adminPasscode`) in `src/config.ts` and share the new address only with executives. This opens the **executive dashboard**: launch checklist, schedule with preview links, how far learners got, who needs a nudge, top 10, and a progress-code checker. A purple **EXECUTIVE MODE** banner shows every room is open for preview; nothing scores or syncs, and preview progress resets when you reload. Set `organiserSheetUrl` in `src/config.ts` to add a button linking to your private sheet.
+1. Open your private dashboard address (`#/` plus `VITE_ADMIN_PATH` from `.env`, for example `https://your-site.netlify.app/#/exec-…`) and enter the executive passcode. No link to this page appears anywhere in the app, so normal users never see the executive login. This opens the **executive dashboard**: launch checklist, schedule with preview links, how far learners got, who needs a nudge, top 10, and a progress-code checker. A purple **EXECUTIVE MODE** banner shows every room is open for preview; nothing scores or syncs, and preview progress resets when you reload. Set `organiserSheetUrl` in `src/config.ts` to add a button linking to your private sheet.
 2. Play through Day 1 and Day 2, including both lab tracks. Sign out of the dashboard when done.
 3. Then do **one real registration** and **one real Day 1 pass** (in a different browser, or after clearing site data). Within a minute, check that a `register` row and a `pass` row appear in **Form Responses 1** and that you appear in the **Tracker** and **Leaderboard** tabs.
 4. Open `#/leaderboard` and confirm the shared table loads.

@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --exclude \"tests/content.validate.test.ts\"",
     "validate": "vitest run tests/content.validate.test.ts",
-    "check": "npm run typecheck && vitest run"
+    "check": "npm run typecheck && vitest run",
+    "exec-setup": "node scripts/exec-setup.mjs"
   },
   "dependencies": {
     "preact": "^11.3.0"
