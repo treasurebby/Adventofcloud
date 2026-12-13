@@ -16,7 +16,7 @@ export function TopNav({ state, points, streak, onMenu }: { state: AppState; poi
       </a>
       <div class="topnav-snow" aria-hidden="true" />
       <nav class="topnav-right" aria-label="Account">
-        {state.admin ? <a href={`#/${CONFIG.adminPath}`} class="topnav-admin">EXEC</a> : (
+        {state.admin ? <a href={`#/${CONFIG.adminPath}`} class="topnav-admin">EXEC</a> : state.profile && (
           <>
             <span class="topnav-stat" title="Points">★ {points}</span>
             <span class="topnav-stat" title="On-time streak">🔥 {streak}</span>

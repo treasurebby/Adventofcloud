@@ -2,25 +2,38 @@ import { useState } from "preact/hooks";
 import { Character } from "../characters";
 import { register } from "../game";
 import { navigate } from "../router";
+import { readBackupCode, setState } from "../store";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Cards";
 
 export function RegisterPage() {
   const [name, setName] = useState("");
   const [matric, setMatric] = useState("");
-  const [phone, setPhone] = useState("");
+  const [telegram, setTelegram] = useState("");
   const [consent, setConsent] = useState(false);
   const [touched, setTouched] = useState(false);
+  const [code, setCode] = useState("");
+  const [codeBad, setCodeBad] = useState(false);
   const trimmed = name.trim();
   const nameOk = trimmed.length >= 2 && trimmed.length <= 30;
-  const phoneOk = !phone.trim() || /^\+?[0-9 ()-]{7,20}$/.test(phone.trim());
+  const matricClean = matric.trim().toUpperCase();
+  const matricOk = /^[A-Z0-9/-]{6,15}$/.test(matricClean);
+  const telegramOk = !telegram.trim() || /^\+?[0-9 ()-]{7,20}$/.test(telegram.trim());
 
   const submit = (e: Event) => {
     e.preventDefault();
     setTouched(true);
-    if (!nameOk || !phoneOk || !consent) return;
-    register({ name: trimmed, matric: matric.trim(), phone: phone.trim() });
+    if (!nameOk || !matricOk || !telegramOk || !consent) return;
+    register({ name: trimmed, matric: matricClean, phone: telegram.trim() });
     navigate({ name: "home" });
+  };
+
+  const restore = (e: Event) => {
+    e.preventDefault();
+    const restored = readBackupCode(code);
+    if (!restored) { setCodeBad(true); return; }
+    setState(() => restored);
+    navigate({ name: "profile" });
   };
 
   return (
@@ -29,8 +42,8 @@ export function RegisterPage() {
         <div class="register-hero">
           <Character id="cloudy" expression="celebrating" size={120} />
           <div>
-            <h1>Welcome to Santa's Cloud Workshop</h1>
-            <p>12 rooms, one a day, until Christmas. Learn AWS by solving the workshop's problems, then prove it in a real lab.</p>
+            <h1>Welcome to Santa’s Cloud Workshop</h1>
+            <p>12 rooms, one a day, until Christmas. Learn AWS by solving the workshop’s problems, then prove it in a real lab.</p>
           </div>
         </div>
         <form onSubmit={submit} noValidate>
@@ -40,16 +53,17 @@ export function RegisterPage() {
             {touched && !nameOk && <p class="bad">Use 2 to 30 characters.</p>}
           </div>
           <div class="field">
-            <label for="matric">Matric number (optional)</label>
-            <input id="matric" value={matric} maxLength={20} onInput={(e) => setMatric((e.target as HTMLInputElement).value)} />
+            <label for="matric">Matric number</label>
+            <input id="matric" value={matric} maxLength={15} required autoCapitalize="characters" aria-invalid={touched && !matricOk} onInput={(e) => setMatric((e.target as HTMLInputElement).value)} />
+            {touched && !matricOk && <p class="bad">Enter your matric number, for example 21CG012345.</p>}
           </div>
           <div class="field">
-            <label for="phone">WhatsApp or phone number (optional, so organisers can reach you)</label>
-            <input id="phone" type="tel" inputMode="tel" value={phone} maxLength={20} aria-invalid={touched && !phoneOk} onInput={(e) => setPhone((e.target as HTMLInputElement).value)} />
-            {touched && !phoneOk && <p class="bad">That does not look like a phone number.</p>}
+            <label for="telegram">Telegram number (optional, so organisers can reach you)</label>
+            <input id="telegram" type="tel" inputMode="tel" value={telegram} maxLength={20} aria-invalid={touched && !telegramOk} onInput={(e) => setTelegram((e.target as HTMLInputElement).value)} />
+            {touched && !telegramOk && <p class="bad">That does not look like a phone number.</p>}
           </div>
           <p class="notice">
-            Organisers can see your name, matric number, phone number and progress to run the challenge.
+            Organisers can see your name, matric number, Telegram number and progress to run the challenge.
             Only your name, points and streak appear on the public leaderboard.
           </p>
           <label class="check">
@@ -58,6 +72,18 @@ export function RegisterPage() {
           </label>
           {touched && !consent && <p class="bad">Please tick the box to continue.</p>}
           <div class="row"><Button variant="primary" type="submit">Enter the workshop</Button></div>
+        </form>
+      </Card>
+      <Card>
+        <h2 class="card-title">Already registered on another phone or browser?</h2>
+        <p>Paste the backup code from your profile page to carry on where you stopped. Do not register again: that starts you from zero.</p>
+        <form onSubmit={restore} noValidate>
+          <div class="field">
+            <label for="backup">Backup code</label>
+            <textarea id="backup" rows={3} value={code} aria-invalid={codeBad} onInput={(e) => { setCode((e.target as HTMLTextAreaElement).value); setCodeBad(false); }} />
+            {codeBad && <p class="bad">That code did not work. Copy the whole code, starting with AOC1-.</p>}
+          </div>
+          <div class="row"><Button type="submit">Restore my progress</Button></div>
         </form>
       </Card>
     </div>

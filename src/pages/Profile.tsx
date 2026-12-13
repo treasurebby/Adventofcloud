@@ -4,7 +4,8 @@ import { CONFIG } from "../config";
 import { pointsForDay, totals } from "../game";
 import { profileStats } from "../stats";
 import { now } from "../time";
-import type { AppState, DayProgress } from "../store";
+import { backupCode, type AppState, type DayProgress } from "../store";
+import { BackupCard } from "../ui/BackupCard";
 import type { DayStatus } from "../unlock";
 import { Breadcrumbs } from "../ui/Breadcrumbs";
 import { Card } from "../ui/Cards";
@@ -74,6 +75,8 @@ export function ProfilePage({ state, statuses }: { state: AppState; statuses: Re
           />
         )}
       </Card>
+
+      <BackupCard code={backupCode(state)} />
 
       <h2>My rooms</h2>
       <div class="table-wrap">

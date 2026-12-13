@@ -163,3 +163,31 @@ export function resetStore(next: AppState = freshState()): void {
   state = next;
   preview = {};
 }
+
+const BACKUP_PREFIX = "AOC1-";
+
+/** A personal backup code: the participant's id, profile and progress, so they can move to another phone or browser. */
+export function backupCode(s: AppState): string {
+  const data = { participantId: s.participantId, profile: s.profile, days: s.days, badgesSeen: s.badgesSeen };
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  let bin = "";
+  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  return BACKUP_PREFIX + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/** Reads a backup code. Returns null if it is not one. Executive mode and the sync queue are never restored. */
+export function readBackupCode(code: string): AppState | null {
+  const text = code.replace(/\s+/g, "");
+  if (!text.startsWith(BACKUP_PREFIX)) return null;
+  try {
+    const b64 = text.slice(BACKUP_PREFIX.length).replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(b64);
+    const json = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    const data = JSON.parse(json) as Partial<AppState>;
+    if (!data || typeof data.participantId !== "string" || !data.profile?.name) return null;
+    const s = parseState(JSON.stringify({ ...data, version: SCHEMA_VERSION, admin: false, syncQueue: [] }));
+    return s.participantId === data.participantId ? s : null;
+  } catch {
+    return null;
+  }
+}

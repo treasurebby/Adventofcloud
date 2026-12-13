@@ -54,7 +54,7 @@ Do these steps in order. Steps 1 to 4 take about 30 minutes. Until they are done
    | 1 | participantId | 9 | track |
    | 2 | name | 10 | onTime |
    | 3 | matric | 11 | totalPoints |
-   | 4 | phone | 12 | streak |
+   | 4 | phone (Telegram number) | 12 | streak |
    | 5 | event | 13 | daysPassed |
    | 6 | day | 14 | badgeCount |
    | 7 | dayScorePercent | 15 | progressCode |
@@ -190,7 +190,7 @@ Any static host works. The site only needs to answer requests with a normal `Dat
 
 ## Privacy
 
-- Organisers see name, matric, phone and progress in the private responses tab.
+- Organisers see name, matric, Telegram number and progress in the private responses tab.
 - The public leaderboard shows only name, points, streak, days passed and badge count.
 - The app never reads matric or phone from any source.
 
