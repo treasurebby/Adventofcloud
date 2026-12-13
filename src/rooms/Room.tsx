@@ -10,7 +10,8 @@ import { useNow } from "../hooks";
 import { PuzzleRunner } from "../puzzles/PuzzleRunner";
 import { navigate } from "../router";
 import { streakMultiplier } from "../scoring";
-import { getDay, setState, type AppState } from "../store";
+import { backupCode, getDay, setState, type AppState } from "../store";
+import { BackupCard } from "../ui/BackupCard";
 import { availability } from "../unlock";
 import { Badge } from "../ui/Badge";
 import { Breadcrumbs } from "../ui/Breadcrumbs";
@@ -276,6 +277,7 @@ function CompleteTab({ state, c }: { state: AppState; c: DayContent }) {
         </div>
         <p><Badge color="blue">Next</Badge> <a href="#/">Back to the workshop</a></p>
       </Card>
+      {!state.admin && state.profile && <BackupCard code={backupCode(state)} />}
     </div>
   );
 }
