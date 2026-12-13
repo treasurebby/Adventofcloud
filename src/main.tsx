@@ -36,6 +36,8 @@ function App() {
   );
   const tot = totals(t);
   const needsProfile = !state.profile && !state.admin && route.name !== "admin";
+  // The side menu lists the rooms: not needed while signing up or on the executive dashboard.
+  const showSideNav = !needsProfile && route.name !== "admin";
 
   let page;
   if (needsProfile) page = <RegisterPage />;
@@ -48,7 +50,7 @@ function App() {
   return (
     <>
       <a class="skip" href="#main">Skip to content</a>
-      <TopNav state={state} points={tot.totalPoints} streak={tot.streak} onMenu={() => setMenu(true)} />
+      <TopNav state={state} points={tot.totalPoints} streak={tot.streak} onMenu={showSideNav ? () => setMenu(true) : undefined} />
       {state.admin && (
         <div class="admin-banner" role="status">
           EXECUTIVE MODE: all rooms open for preview, nothing scores or syncs.{" "}
@@ -56,7 +58,7 @@ function App() {
         </div>
       )}
       <div class="layout">
-        {!needsProfile && <SideNav statuses={statuses} activeDay={route.name === "day" ? route.day : undefined} open={menu} onClose={() => setMenu(false)} />}
+        {showSideNav && <SideNav statuses={statuses} activeDay={route.name === "day" ? route.day : undefined} open={menu} onClose={() => setMenu(false)} />}
         <main id="main" class="main" tabIndex={-1}>
           {skewed && (
             <Flashbar type="info" onDismiss={() => setSkewed(false)}>

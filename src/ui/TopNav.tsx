@@ -1,10 +1,10 @@
 import { CONFIG } from "../config";
 import type { AppState } from "../store";
 
-export function TopNav({ state, points, streak, onMenu }: { state: AppState; points: number; streak: number; onMenu: () => void }) {
+export function TopNav({ state, points, streak, onMenu }: { state: AppState; points: number; streak: number; onMenu?: () => void }) {
   return (
     <header class="topnav">
-      <button type="button" class="topnav-menu" aria-label="Open navigation" onClick={onMenu}>☰</button>
+      {onMenu && <button type="button" class="topnav-menu" aria-label="Open navigation" onClick={onMenu}>☰</button>}
       <a href="#/" class="topnav-brand">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path d="M6 18 Q1 18 2 13 Q3 9 7 10 Q8 5 13 5 Q18 5 19 10 Q23 10 22 14 Q21 18 17 18 Z" fill="var(--color-brand)" />
