@@ -191,3 +191,46 @@ export function readBackupCode(code: string): AppState | null {
     return null;
   }
 }
+
+// Signed-out accounts on this browser, keyed by matric number, so "Log in" with the matric brings everything back.
+const ACCOUNTS_KEY = "advent-of-cloud:accounts";
+
+function matricKey(matric: string): string {
+  return matric.trim().toUpperCase();
+}
+
+function savedAccounts(): Record<string, string> {
+  try {
+    const o = JSON.parse(storage()?.getItem(ACCOUNTS_KEY) ?? "{}");
+    return o && typeof o === "object" ? o : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeAccounts(a: Record<string, string>): void {
+  try { storage()?.setItem(ACCOUNTS_KEY, JSON.stringify(a)); } catch { /* blocked storage */ }
+}
+
+/** Log out: keep this player's progress on this browser under their matric number, then show the sign-up page. */
+export function logOut(): void {
+  const s = getState();
+  if (s.profile?.matric) {
+    const a = savedAccounts();
+    a[matricKey(s.profile.matric)] = JSON.stringify({ ...s, admin: false });
+    writeAccounts(a);
+  }
+  setState(() => freshState());
+}
+
+/** Log back in on this browser with a matric number. Returns false if no one with it logged out here. */
+export function logIn(matric: string): boolean {
+  const key = matricKey(matric);
+  const a = savedAccounts();
+  if (!key || !a[key]) return false;
+  const s = parseState(a[key]);
+  delete a[key];
+  writeAccounts(a);
+  setState(() => ({ ...s, admin: false }));
+  return true;
+}

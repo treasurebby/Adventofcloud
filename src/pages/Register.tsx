@@ -2,7 +2,7 @@ import { useState } from "preact/hooks";
 import { Character } from "../characters";
 import { register } from "../game";
 import { navigate } from "../router";
-import { readBackupCode, setState } from "../store";
+import { logIn, readBackupCode, setState } from "../store";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Cards";
 
@@ -14,6 +14,8 @@ export function RegisterPage() {
   const [touched, setTouched] = useState(false);
   const [code, setCode] = useState("");
   const [codeBad, setCodeBad] = useState(false);
+  const [loginMatric, setLoginMatric] = useState("");
+  const [loginBad, setLoginBad] = useState(false);
   const trimmed = name.trim();
   const nameOk = trimmed.length >= 2 && trimmed.length <= 30;
   const matricClean = matric.trim().toUpperCase();
@@ -24,8 +26,15 @@ export function RegisterPage() {
     e.preventDefault();
     setTouched(true);
     if (!nameOk || !matricOk || !telegramOk || !consent) return;
+    if (logIn(matricClean)) { navigate({ name: "home" }); return; } // already played on this browser: no duplicate
     register({ name: trimmed, matric: matricClean, phone: telegram.trim() });
     navigate({ name: "home" });
+  };
+
+  const login = (e: Event) => {
+    e.preventDefault();
+    if (logIn(loginMatric)) navigate({ name: "home" });
+    else setLoginBad(true);
   };
 
   const restore = (e: Event) => {
@@ -75,7 +84,18 @@ export function RegisterPage() {
         </form>
       </Card>
       <Card>
-        <h2 class="card-title">Already registered on another phone or browser?</h2>
+        <h2 class="card-title">Already registered? Log in</h2>
+        <form onSubmit={login} noValidate>
+          <div class="field">
+            <label for="login-matric">Matric number</label>
+            <input id="login-matric" value={loginMatric} maxLength={15} autoCapitalize="characters" aria-invalid={loginBad} onInput={(e) => { setLoginMatric((e.target as HTMLInputElement).value); setLoginBad(false); }} />
+            {loginBad && <p class="bad">No one with that matric number logged out on this browser. If you played on another phone or browser, use your backup code below.</p>}
+          </div>
+          <div class="row"><Button type="submit">Log in</Button></div>
+        </form>
+      </Card>
+      <Card>
+        <h2 class="card-title">Played on another phone or browser?</h2>
         <p>Paste the backup code from your profile page to carry on where you stopped. Do not register again: that starts you from zero.</p>
         <form onSubmit={restore} noValidate>
           <div class="field">

@@ -1,4 +1,5 @@
 import { CONFIG } from "../config";
+import { getState, logOut } from "../store";
 import type { DayStatus } from "../unlock";
 
 const ICON: Record<DayStatus, { glyph: string; label: string }> = {
@@ -45,6 +46,7 @@ export function SideNav({ statuses, activeDay, open, onClose }: {
         <div class="sidenav-foot">
           <a href="#/profile" onClick={onClose}>My profile</a>
           <a href="#/leaderboard" onClick={onClose}>Leaderboard</a>
+          {getState().profile && !getState().admin && <a href="#/register" onClick={() => { logOut(); onClose(); }}>Log out</a>}
         </div>
       </nav>
     </>
