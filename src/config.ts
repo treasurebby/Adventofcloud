@@ -62,7 +62,7 @@ export const CONFIG = {
     },
   },
   /** Published CSV of the public Leaderboard tab ONLY. Empty = local leaderboard only. */
-  leaderboardCsvUrl: "",
+  leaderboardCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7yi8-erAW0mW1iuW4w_irIogeZUzbnjzOECbh_cBHBTIF1dY8ljs1Y0oJIMDduhDnGxiqtRWaFTVK/pub?gid=946913161&single=true&output=csv",
   /** Optional: link to the private organiser Google Sheet, shown on the executive dashboard. Google still controls who can open it. */
   organiserSheetUrl: "https://docs.google.com/spreadsheets/d/1YbAC0UjepDg16N56FrD2TR3bP0kC68E4SAyUvV_FkCI/edit",
   hashtag: "#AdventOfCloud",
