@@ -38,7 +38,7 @@ export const BADGES: BadgeDef[] = [
   },
   {
     id: "full-12", name: "Full 12/12", character: "cloudy",
-    description: "Passed all 12 rooms. Christmas is saved.",
+    description: "Passed all 12 rooms. Midnight came and everything held.",
     unlocked: (d) => passed(d).length >= 12,
   },
   {

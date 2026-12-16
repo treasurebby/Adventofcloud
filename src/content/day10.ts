@@ -5,8 +5,9 @@ export const day10: DayContent = {
   story: {
     title: "The Bill That Ate the Gingerbread Budget",
     paragraphs: [
-      "The workshop's cloud bill doubled this month, and nobody could explain why. Big servers ran all night when nobody was shopping, every team had its own account with no shared view, and the architecture had never been reviewed.",
+      "With the year almost over, Mrs Claus opened the accounts: the workshop's cloud bill had doubled this month, and nobody could explain why. Big servers ran all night when nobody was shopping, every team had its own account with no shared view, and the architecture had never been reviewed.",
       "Your mission: find where the money goes, buy compute the smart way, scale with demand, and check the design against AWS's own best-practice framework.",
+      "With the money sorted, a million unread letters are waiting.",
     ],
     cloudy: [
       "Welcome to Cost and Architecture! Good architecture isn't just fast and safe. It's also not wasteful.",

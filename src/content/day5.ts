@@ -7,6 +7,7 @@ export const day5: DayContent = {
     paragraphs: [
       "The workshop's database server has a public IP address and every port open, and this morning strangers were knocking on it from all over the world. Meanwhile, kids in Kano say the toy catalogue takes forever to load, and the website has no proper address.",
       "Your mission: build a private network with public and private areas, put guards on the doors, and give the website a fast, friendly front.",
+      "Even with the gates shut, there's a password somewhere it shouldn't be.",
     ],
     cloudy: [
       "Welcome to Network North Pole! A VPC is your own private estate inside AWS, and you decide the streets and the gates.",

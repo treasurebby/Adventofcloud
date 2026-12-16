@@ -69,7 +69,7 @@ export function ProfilePage({ state, statuses }: { state: AppState; statuses: Re
             spec={{
               kicker: "My Advent of Cloud so far",
               title: `${tot.daysPassed} of 12 rooms`,
-              body: tot.daysPassed === 12 ? "Christmas is saved. Every room passed." : "Learning AWS one room a day with the AWS Student Builder Group.",
+              body: tot.daysPassed === 12 ? "Every room passed. Ready for the new year." : "Learning AWS one room a day with the AWS Student Builder Group.",
               figures: [[String(tot.totalPoints), "points"], [String(st.bestStreak), "best streak"], [String(earned.size), "badges"]],
               name,
             }}

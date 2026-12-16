@@ -2,7 +2,7 @@
 
 Work agreed for after launch. Tick items off in the same commit that finishes them.
 
-## Before 21 December (launch)
+## Before 20 December (launch)
 
 - [ ] Set up the Google Form and Sheet and fill in `src/config.ts` (README, Organiser handover, steps 1 to 4).
 - [ ] Change `adminPasscode` and `adminPath` in `src/config.ts`; send them to executives only.

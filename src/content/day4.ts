@@ -7,6 +7,7 @@ export const day4: DayContent = {
     paragraphs: [
       "Santa's naughty-or-nice list is a single spreadsheet on a shared drive, and last night two elves saved over each other's changes. The toy app also needs to look up a child's wish in milliseconds, and Mrs Claus wants year-end reports without slowing anything down.",
       "Your mission: pick the right database for each job and store your first items in a real table.",
+      "Then comes the next question: who can reach that database?",
     ],
     cloudy: [
       "Welcome to the Database Dimension! Different data needs different homes, and a spreadsheet isn't a database.",
@@ -201,7 +202,7 @@ export const day4: DayContent = {
       id: "d4-boss",
       type: "boss",
       points: 20,
-      prompt: "MINI BOSS: The Christmas Eve rush. The toy shop's database is melting under repeated reads, and Mrs Claus wants a five-year report tonight.",
+      prompt: "MINI BOSS: The Christmas rush. The toy shop's database is melting under repeated reads, and Mrs Claus wants a five-year report tonight.",
       hint: "One fix takes the repeated reads off the database. The other moves the heavy report elsewhere.",
       explanation: "Put ElastiCache in front of the database so repeated reads come from memory. Run the five-year report in Redshift, which is built for big analytics, so it doesn't slow the shop. Buying ever-bigger servers or running heavy reports on the live database only makes the rush worse.",
       parts: [

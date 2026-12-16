@@ -7,6 +7,7 @@ export const day8: DayContent = {
     paragraphs: [
       "On Tuesday morning the reindeer-schedule database was gone, the website had been slow all night, and nobody had noticed until the reindeer complained. Nobody could say who deleted the database, when the slowness started, or whether the setup had changed.",
       "Your mission: build a watchtower that measures everything, records every action, checks settings against the rules, and warns you before the reindeer do.",
+      "After that, we need to get the whole setup out of one elf's head.",
     ],
     cloudy: [
       "Welcome to the Watchtower! You can't fix what you can't see, so today we learn to see everything.",
@@ -260,7 +261,7 @@ export const day8: DayContent = {
       exhibitTitle: "CloudTrail event and CloudWatch metric",
       exhibit: `CloudTrail event
 {
-  "eventTime": "2026-12-15T01:13:07Z",
+  "eventTime": "2026-12-22T01:13:07Z",
   "eventSource": "rds.amazonaws.com",
   "eventName": "DeleteDBInstance",
   "awsRegion": "af-south-1",

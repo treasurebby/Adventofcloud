@@ -5,8 +5,9 @@ export const day6: DayContent = {
   story: {
     title: "The Database Password Was in the Code",
     paragraphs: [
-      "An elf pushed the toy app to a public code repository, and the database password was sitting right there in a config file. That same night, the website was flooded with junk traffic, and someone tried sneaky login tricks on the search box.",
+      "In the Christmas Eve rush, an elf pushed the toy app to a public code repository, and the database password was sitting right there in a config file. That same night, the website was flooded with junk traffic, and someone tried sneaky login tricks on the search box.",
       "Your mission: encrypt the data, hide the secrets, put a shield and a filter in front of the website, and hire a detective to watch for trouble.",
+      "Once it's safe, we'll find out why one slow team can stop the whole line.",
     ],
     cloudy: [
       "Welcome to the Security Fortress! Yesterday we built walls. Today we add locks, vaults, guards and a detective.",

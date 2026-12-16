@@ -7,6 +7,7 @@ export const day3: DayContent = {
     paragraphs: [
       "The workshop's toy-order website runs on one old laptop under Santa's desk, and every evening when orders spike it freezes. Some jobs run all day, some run for two seconds when a photo is uploaded, and some come in containers the elves built last year.",
       "Your mission: pick the right kind of compute for each job, launch a real server, and switch it off before it costs anything.",
+      "After that, somebody has to look at how Santa keeps his naughty-or-nice list.",
     ],
     cloudy: [
       "Welcome to Compute Land! Compute is just 'where your code runs'. The trick is picking how much of the server you want to manage.",

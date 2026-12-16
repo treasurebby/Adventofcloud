@@ -5,8 +5,9 @@ export const day7: DayContent = {
   story: {
     title: "When One Elf Was Sick, the Whole Line Stopped",
     paragraphs: [
-      "In the workshop, the order system calls the wrapping system, which calls the delivery system, all in one long chain. When the wrapping elves had a slow day, orders failed, emails didn't go out, and nobody knew which step broke.",
+      "The Christmas gifts went out, but only just. In the workshop, the order system calls the wrapping system, which calls the delivery system, all in one long chain. When the wrapping elves had a slow day, orders failed, emails didn't go out, and nobody knew which step broke.",
       "Your mission: break the chain into small serverless pieces that talk through queues, notifications and events, so one slow part doesn't stop everything.",
+      "Keep your eyes open after this one, because a database is about to go missing.",
     ],
     cloudy: [
       "Welcome to the Serverless Workshop! Today we stop making systems hold hands so tightly.",

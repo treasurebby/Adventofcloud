@@ -52,7 +52,7 @@ export function RegisterPage() {
           <Character id="cloudy" expression="celebrating" size={120} />
           <div>
             <h1>Welcome to Santa’s Cloud Workshop</h1>
-            <p>12 rooms, one a day, until New Year’s Day. Learn AWS by solving the workshop’s problems, then prove it in a real lab.</p>
+            <p>12 rooms, one a day, until New Year’s Eve. Learn AWS by solving the workshop’s problems, then prove it in a real lab.</p>
           </div>
         </div>
         <form onSubmit={submit} noValidate>

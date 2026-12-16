@@ -5,8 +5,9 @@ export const day9: DayContent = {
   story: {
     title: "The Elf Who Clicked Everything by Hand",
     paragraphs: [
-      "Only one elf, Ebuka, knows how the toy app's servers were set up, because he clicked through the console for three days to build them. He's going on leave tomorrow, the test environment looks nothing like production, and every release means copying files by hand at midnight.",
+      "Only one elf, Ebuka, knows how the toy app's servers were set up, because he clicked through the console for three days to build them. He's going on his New Year leave tomorrow, the test environment looks nothing like production, and every release means copying files by hand at midnight.",
       "Your mission: write the infrastructure down as code, build and test every change automatically, and manage the servers without logging in to each one.",
+      "Then we open the bill, and Mrs Claus isn't happy.",
     ],
     cloudy: [
       "Welcome to the Automation Elves! If you did it twice by hand, it's time to automate it.",

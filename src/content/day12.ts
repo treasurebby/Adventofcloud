@@ -3,15 +3,15 @@ import type { DayContent } from "./types";
 export const day12: DayContent = {
   day: 12,
   story: {
-    title: "BOSS LEVEL: Save Christmas",
+    title: "BOSS LEVEL: Countdown to Midnight",
     paragraphs: [
-      "It's Christmas Eve, and the Gift Delivery System must handle every child in Nigeria at once, survive a data-centre failure, keep every wish private and not bankrupt the North Pole. Everything you've learned in the last eleven rooms comes together tonight.",
-      "Your mission: design it, defend it, watch it, and clean up your account so Santa starts the new year with a tidy cloud.",
+      "It's New Year's Eve, and Santa has one last delivery: a New Year gift for every child in Nigeria, opened at the stroke of midnight. The Gift Delivery System must handle them all at once, survive a data-centre failure, keep every wish private and not bankrupt the North Pole. Everything you've learned in the last eleven rooms comes together tonight.",
+      "Your mission: design it, defend it, watch it, and clean up your account so you start the new year with a tidy cloud.",
     ],
     cloudy: [
       "This is it, builder! The final room. No new services today, just everything you know, working together.",
       "Think in layers: the front door, the app, the data, the messages, the guards and the watchtower.",
-      "Finish by checking your account is clean. A tidy account is a safe account. Merry Christmas!",
+      "Finish by checking your account is clean. A tidy account is a safe account. Happy New Year!",
     ],
   },
   services: [
@@ -30,9 +30,9 @@ export const day12: DayContent = {
       name: "The app tier: load balancer and Auto Scaling",
       character: "elb",
       job: "An Application Load Balancer spreads requests across EC2 instances in at least two AZs, and Auto Scaling grows and shrinks the fleet.",
-      useWhen: "The app must survive an AZ failure and handle a huge Christmas Eve peak without paying for it all year.",
+      useWhen: "The app must survive an AZ failure and handle a huge New Year's Eve peak without paying for it all year.",
       avoidWhen: "Don't run the whole system on one server in one AZ, however big it is.",
-      example: "The gift app runs 4 instances at midnight and scales to 40 when the whole country opens presents.",
+      example: "The gift app runs 4 instances in the afternoon and scales to 40 by midnight, when the whole country opens its gifts.",
       info: "Recap of Days 3, 5 and 10. App servers live in private subnets. Only the load balancer is in public subnets.",
     },
     {
@@ -77,8 +77,8 @@ export const day12: DayContent = {
     },
   ],
   showdown: {
-    intro: "Tonight every layer has one job. If any layer fails, Christmas is at risk.",
-    factors: ["Layer", "Protects Christmas from", "Built on days"],
+    intro: "Tonight every layer has one job. If any layer fails, midnight goes wrong for everyone.",
+    factors: ["Layer", "Protects midnight from", "Built on days"],
     rows: [
       { serviceId: "front-door", values: ["Edge", "Slow pages and web attacks", "1, 5, 6"] },
       { serviceId: "app-tier", values: ["Compute", "AZ failures and traffic peaks", "3, 5, 10"] },
@@ -88,15 +88,15 @@ export const day12: DayContent = {
       { serviceId: "watchtower", values: ["Operations and cost", "Silent outages and surprise bills", "1, 8, 9, 10"] },
     ],
     scene: {
-      title: "Midnight, Christmas Eve: The Final Test",
-      setting: "At 23:59 one Availability Zone loses power, and ten million children press 'Open my gift' at the same moment.",
+      title: "Midnight, New Year's Eve: The Final Test",
+      setting: "At 23:59 one Availability Zone loses power. One minute later, ten million children press 'Open my gift' at the same moment.",
       lines: [
         { serviceId: "app-tier", text: "One AZ is down. I'm sending everyone to the healthy instances, and Auto Scaling is adding more there." },
         { serviceId: "data-tier", text: "Aurora failed over to the standby. Orders are still being written." },
         { serviceId: "messages", text: "The wrapping workers fell behind for a minute, but every order is waiting safely in my queue." },
-        { serviceId: "watchtower", text: "Alarms fired, the on-call elf knows, and every change is logged. Christmas is safe." },
+        { serviceId: "watchtower", text: "Alarms fired, the on-call elf knows, and every change is logged. The countdown is safe." },
       ],
-      verdict: "Verdict: a well-architected system bends but doesn't break. You saved Christmas, builder!",
+      verdict: "Verdict: a well-architected system bends but doesn't break. Happy New Year, builder!",
     },
   },
   puzzles: [
@@ -104,7 +104,7 @@ export const day12: DayContent = {
       id: "d12-design",
       type: "scenario",
       points: 10,
-      prompt: "Which design best survives the loss of one Availability Zone at midnight on Christmas Eve?",
+      prompt: "Which design best survives the loss of one Availability Zone at midnight on New Year's Eve?",
       options: [
         { id: "a", text: "An ALB in front of an Auto Scaling group across two AZs, with an Aurora Multi-AZ database." },
         { id: "b", text: "The largest single EC2 instance available, with its database on the same server." },
@@ -134,7 +134,7 @@ export const day12: DayContent = {
       id: "d12-match",
       type: "match",
       points: 12,
-      prompt: "Christmas Eve emergencies! Match each problem to the service that fixes it.",
+      prompt: "New Year's Eve emergencies! Match each problem to the service that fixes it.",
       pairs: [
         { id: "queue", service: "Amazon SQS", scenario: "The wrapping service is slow and orders are being dropped." },
         { id: "cf", service: "Amazon CloudFront", scenario: "Children in Maiduguri wait ten seconds for catalogue images." },
@@ -148,7 +148,7 @@ export const day12: DayContent = {
       id: "d12-spot",
       type: "spot-mistake",
       points: 10,
-      prompt: "Here is the final Gift Delivery architecture. One part would sink Christmas. Tap it.",
+      prompt: "Here is the final Gift Delivery architecture. One part would ruin the countdown. Tap it.",
       hotspots: [
         { id: "cf", label: "CloudFront + WAF", x: 70, y: 50 },
         { id: "alb", label: "ALB (public subnets)", x: 240, y: 50 },
@@ -201,10 +201,10 @@ export const day12: DayContent = {
       id: "d12-cost",
       type: "scenario",
       points: 10,
-      prompt: "After Christmas, traffic drops to a trickle until next December. What should happen to the 40 app instances?",
+      prompt: "After New Year's Day, traffic drops to a trickle until next December. What should happen to the 40 app instances?",
       options: [
         { id: "a", text: "Auto Scaling shrinks the group back to its minimum, and you review the budget in Cost Explorer." },
-        { id: "b", text: "Keep all 40 running in case Christmas comes early." },
+        { id: "b", text: "Keep all 40 running in case New Year comes twice." },
         { id: "c", text: "Buy a three-year commitment for 40 instances." },
         { id: "d", text: "Delete the database to save money." },
       ],
@@ -216,9 +216,9 @@ export const day12: DayContent = {
       id: "d12-boss",
       type: "boss",
       points: 20,
-      prompt: "FINAL BOSS: Midnight. One AZ fails, orders flood in, and a stolen key appears in GuardDuty. Make three calls to save Christmas.",
+      prompt: "FINAL BOSS: Midnight. One AZ fails, orders flood in, and a stolen key appears in GuardDuty. Make three calls to save the countdown.",
       hint: "Availability, buffering and security: one call each.",
-      explanation: "Multi-AZ design with a load balancer and Aurora failover keeps the site up when an AZ fails. An SQS queue holds the flood of orders until workers catch up. For the stolen key, deactivate it immediately, then investigate with CloudTrail. Waiting it out, buying bigger servers, or ignoring a High-severity finding would lose Christmas.",
+      explanation: "Multi-AZ design with a load balancer and Aurora failover keeps the site up when an AZ fails. An SQS queue holds the flood of orders until workers catch up. For the stolen key, deactivate it immediately, then investigate with CloudTrail. Waiting it out, buying bigger servers, or ignoring a High-severity finding would ruin the countdown.",
       parts: [
         {
           id: "d12-boss-a",
@@ -242,7 +242,7 @@ export const day12: DayContent = {
           options: [
             { id: "a", text: "Queue them in SQS and let workers process them at a steady pace." },
             { id: "b", text: "Reject orders when the servers are busy." },
-            { id: "c", text: "Ask children to try again on Boxing Day." },
+            { id: "c", text: "Ask children to try again on 2 January." },
             { id: "d", text: "Send orders by email." },
           ],
           answerId: "a",
@@ -255,7 +255,7 @@ export const day12: DayContent = {
           prompt: "GuardDuty reports a High-severity finding: an access key is being used from abroad. What first?",
           options: [
             { id: "a", text: "Deactivate the key immediately, then investigate in CloudTrail." },
-            { id: "b", text: "Ignore it until after Christmas." },
+            { id: "b", text: "Ignore it until after the holidays." },
             { id: "c", text: "Delete GuardDuty so the alerts stop." },
             { id: "d", text: "Share the root password so more elves can help." },
           ],
@@ -266,7 +266,7 @@ export const day12: DayContent = {
     },
   ],
   lab: {
-    title: "Lab: The Christmas Eve clean-up audit",
+    title: "Lab: The New Year's Eve clean-up audit",
     intro: "Builders leave the workshop tidy. You'll check your account for anything left running from the last eleven labs, and confirm your safety nets are still on.",
     safety: "This lab only looks at your account and deletes leftovers. You are responsible for your account. If you find anything you don't recognise, don't delete it in a panic: check CloudTrail to see who created it first.",
     steps: [
@@ -281,7 +281,7 @@ export const day12: DayContent = {
     cleanup: [
       "Delete every santa- resource you found across all the Regions you used.",
       "Keep MFA on root and keep your budget. They protect you all year.",
-      "Sign out of the console when you're done. Merry Christmas, builder!",
+      "Sign out of the console when you're done. Happy New Year, builder!",
     ],
     verify: [
       { id: "running", label: "Running EC2 instances across all Regions", help: "A number.", pattern: "^\\d{1,3}$", example: "0" },
@@ -289,15 +289,15 @@ export const day12: DayContent = {
       { id: "budget", label: "Your budget's name", help: "Exactly as shown in Budgets.", pattern: "^[A-Za-z0-9 _.:-]{1,100}$", example: "My Monthly Cost Budget" },
     ],
     trackB: {
-      intro: "No account today? Here's the Gift Delivery System's status board at 00:05 on Christmas Day. Read it like a senior builder.",
-      exhibitTitle: "Christmas Day 00:05 status board",
+      intro: "No account today? Here's the Gift Delivery System's status board at 00:05 on New Year's Day. Read it like a senior builder.",
+      exhibitTitle: "New Year's Day 00:05 status board",
       exhibit: `[ALB]        gifts-alb      Healthy targets: af-south-1a 0/6   af-south-1b 18/18
 [ASG]        gifts-app      Desired 24  InService 18  Pending 6 (af-south-1b)
 [Aurora]     gifts-db       Event: Multi-AZ failover completed (writer now in af-south-1b)
 [SQS]        orders-queue   Messages visible: 412,880  (falling)
 [SQS]        orders-dlq     Messages visible: 3
 [GuardDuty]  No new findings
-[Budgets]    December forecast: 92% of budget`,
+[Budgets]    December total: 92% of budget`,
       questions: [
         {
           id: "az",

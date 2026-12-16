@@ -20,18 +20,18 @@ export const CONFIG = {
   /** Lagos is UTC+1 all year (no daylight saving). */
   timezoneOffsetHours: 1,
   days: [
-    { day: 1, id: "foundations", title: "Cloud Foundations and Safety", themeCategory: "management", unlockAt: "2026-12-21T00:00:00+01:00" },
-    { day: 2, id: "storage", title: "Storage Kingdom", themeCategory: "storage", unlockAt: "2026-12-22T00:00:00+01:00" },
-    { day: 3, id: "compute", title: "Compute Land", themeCategory: "compute", unlockAt: "2026-12-23T00:00:00+01:00" },
-    { day: 4, id: "database", title: "Database Dimension", themeCategory: "database", unlockAt: "2026-12-24T00:00:00+01:00" },
-    { day: 5, id: "network", title: "Network North Pole", themeCategory: "networking", unlockAt: "2026-12-25T00:00:00+01:00" },
-    { day: 6, id: "security", title: "Security Fortress", themeCategory: "security", unlockAt: "2026-12-26T00:00:00+01:00" },
-    { day: 7, id: "serverless", title: "Serverless and Messaging Workshop", themeCategory: "serverless", unlockAt: "2026-12-27T00:00:00+01:00" },
-    { day: 8, id: "watchtower", title: "Watchtower", themeCategory: "management", unlockAt: "2026-12-28T00:00:00+01:00" },
-    { day: 9, id: "automation", title: "Automation Elves", themeCategory: "devtools", unlockAt: "2026-12-29T00:00:00+01:00" },
-    { day: 10, id: "cost", title: "Cost and Architecture", themeCategory: "management", unlockAt: "2026-12-30T00:00:00+01:00" },
-    { day: 11, id: "data-ai", title: "Data and AI Sleigh", themeCategory: "aiml", unlockAt: "2026-12-31T00:00:00+01:00" },
-    { day: 12, id: "boss", title: "BOSS LEVEL: Save Christmas", themeCategory: "integration", unlockAt: "2027-01-01T00:00:00+01:00", closesAt: "2027-01-04T23:59:59+01:00" },
+    { day: 1, id: "foundations", title: "Cloud Foundations and Safety", themeCategory: "management", unlockAt: "2026-12-20T00:00:00+01:00" },
+    { day: 2, id: "storage", title: "Storage Kingdom", themeCategory: "storage", unlockAt: "2026-12-21T00:00:00+01:00" },
+    { day: 3, id: "compute", title: "Compute Land", themeCategory: "compute", unlockAt: "2026-12-22T00:00:00+01:00" },
+    { day: 4, id: "database", title: "Database Dimension", themeCategory: "database", unlockAt: "2026-12-23T00:00:00+01:00" },
+    { day: 5, id: "network", title: "Network North Pole", themeCategory: "networking", unlockAt: "2026-12-24T00:00:00+01:00" },
+    { day: 6, id: "security", title: "Security Fortress", themeCategory: "security", unlockAt: "2026-12-25T00:00:00+01:00" },
+    { day: 7, id: "serverless", title: "Serverless and Messaging Workshop", themeCategory: "serverless", unlockAt: "2026-12-26T00:00:00+01:00" },
+    { day: 8, id: "watchtower", title: "Watchtower", themeCategory: "management", unlockAt: "2026-12-27T00:00:00+01:00" },
+    { day: 9, id: "automation", title: "Automation Elves", themeCategory: "devtools", unlockAt: "2026-12-28T00:00:00+01:00" },
+    { day: 10, id: "cost", title: "Cost and Architecture", themeCategory: "management", unlockAt: "2026-12-29T00:00:00+01:00" },
+    { day: 11, id: "data-ai", title: "Data and AI Sleigh", themeCategory: "aiml", unlockAt: "2026-12-30T00:00:00+01:00" },
+    { day: 12, id: "boss", title: "BOSS LEVEL: Countdown to Midnight", themeCategory: "integration", unlockAt: "2026-12-31T00:00:00+01:00", closesAt: "2027-01-03T23:59:59+01:00" },
   ] as DayConfig[],
   /** Executive dashboard address and passcode come from .env (run `npm run exec-setup`), never from Git.
       The dashboard opens at #/<adminPath>; no link to it appears in the app. Empty = dashboard off. */
@@ -66,7 +66,7 @@ export const CONFIG = {
   /** Optional: link to the private organiser Google Sheet, shown on the executive dashboard. Google still controls who can open it. */
   organiserSheetUrl: "https://docs.google.com/spreadsheets/d/1YbAC0UjepDg16N56FrD2TR3bP0kC68E4SAyUvV_FkCI/edit",
   hashtag: "#AdventOfCloud",
-  shareInvite: "Learn AWS with me, one room a day until New Year’s Day.",
+  shareInvite: "Learn AWS with me, one room a day until New Year’s Eve.",
 };
 
 export function dayConfig(day: number): DayConfig | undefined {

@@ -7,7 +7,7 @@ const passed = (p: Partial<NonNullable<DayProgress["pass"]>>, extra: Partial<Day
   ...emptyDay(),
   bestPercent: p.percent ?? 80,
   ...extra,
-  pass: { at: "2026-12-21T10:00:00Z", streak: 1, onTime: true, attempt: 1, percent: 80, hintsUsed: 0, track: "A", ...p },
+  pass: { at: "2026-12-20T10:00:00Z", streak: 1, onTime: true, attempt: 1, percent: 80, hintsUsed: 0, track: "A", ...p },
 });
 
 describe("profile", () => {

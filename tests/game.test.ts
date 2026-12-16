@@ -5,7 +5,7 @@ import { answerPuzzle, retake, totals, updateLab } from "../src/game";
 import { freshState, getDay, getState, resetStore } from "../src/store";
 import { setDeviceClock } from "../src/time";
 
-const DAY1 = Date.parse("2026-12-21T10:00:00+01:00");
+const DAY1 = Date.parse("2026-12-20T10:00:00+01:00");
 const c1 = getContent(1)!;
 
 function passDay1() {

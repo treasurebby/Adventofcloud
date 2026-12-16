@@ -6,6 +6,7 @@ export const day2: DayContent = {
     title: "The Great Gift-List Flood",
     paragraphs: [
       "Word got out that Santa is on AWS, and the workshop is drowning in files: children's letters, toy photos, the elves' shared design folders, and 40 years of old naughty-or-nice records. An elf saved everything on one server's disk, and when that server was resized the toy photos almost vanished. Santa wants every kind of file in the right home: fast where it must be fast, cheap where it can wait, and shared where the whole team needs it.",
+      "Once the files are safe, the toy-order website still needs something better than a laptop to run on.",
     ],
     cloudy: [
       "Welcome to the Storage Kingdom! Storage isn't one thing. There's object, block, file, archive and hybrid. Each has a different job.",

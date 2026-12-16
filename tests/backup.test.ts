@@ -3,7 +3,7 @@ import { backupCode, emptyDay, freshState, readBackupCode } from "../src/store";
 
 describe("backup code", () => {
   it("round-trips id, profile and progress, never executive mode", () => {
-    const s = { ...freshState(), admin: true, profile: { name: "Ọlá ✨", matric: "21CG012345", phone: "", consentAt: "2026-12-21T00:00:00Z" }, days: { 1: { ...emptyDay(), bestPercent: 80 } } } as ReturnType<typeof freshState>;
+    const s = { ...freshState(), admin: true, profile: { name: "Ọlá ✨", matric: "21CG012345", phone: "", consentAt: "2026-12-20T00:00:00Z" }, days: { 1: { ...emptyDay(), bestPercent: 80 } } } as ReturnType<typeof freshState>;
     const back = readBackupCode(backupCode(s));
     expect(back?.participantId).toBe(s.participantId);
     expect(back?.profile?.name).toBe("Ọlá ✨");

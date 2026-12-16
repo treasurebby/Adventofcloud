@@ -7,6 +7,7 @@ export const day1: DayContent = {
     paragraphs: [
       "Santa's workshop has just opened its first AWS account to run the gift-tracking system. On day one, an excited elf shared the root email and password in the Workshop WhatsApp group so everyone could \"help\". By morning, nobody knew who had changed what, and Mrs Claus was asking why there was no alert if the bill started climbing.",
       "Your mission: decide where the workshop's systems should live, lock the front door, give every elf only the keys they need, and set an alarm on spending before anything else happens.",
+      "Next door, the children's letters are already piling up, and they'll need somewhere to live.",
     ],
     cloudy: [
       "Hi, I'm Cloudy! Before we build anything, we make the account safe. Safe first, fun second. Okay, safe and fun together.",

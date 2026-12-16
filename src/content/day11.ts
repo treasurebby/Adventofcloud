@@ -5,8 +5,9 @@ export const day11: DayContent = {
   story: {
     title: "A Million Letters and No Time to Read Them",
     paragraphs: [
-      "Over a million letters to Santa arrived this year as photos, emails and app messages, and they're piling up in S3. Mrs Claus wants to know which toys are trending by state, which letters sound upset, and whether a chatbot could answer the simple questions.",
+      "Over a million letters to Santa arrived this year as photos, emails and app messages, and they're piling up in S3. Santa's last delivery of the year is the New Year gifts, so Mrs Claus needs to know which toys are trending by state, which letters sound upset, and whether a chatbot could answer the simple questions.",
       "Your mission: turn the pile into a data lake you can query, stream live wishes as they arrive, build a dashboard, and let AI read the letters.",
+      "The next room is New Year's Eve, and everything has to hold at midnight.",
     ],
     cloudy: [
       "Welcome to the Data and AI Sleigh! Data is only useful when you can ask it questions.",
@@ -99,7 +100,7 @@ export const day11: DayContent = {
       { serviceId: "ai-services", values: ["Ready-made AI", "Images, text, speech", "Labels, sentiment, text"] },
     ],
     scene: {
-      title: "The Letter Room: A Million Letters by Christmas Eve",
+      title: "The Letter Room: A Million Letters by New Year's Eve",
       setting: "Mrs Claus asks the family how to read every letter in time.",
       lines: [
         { serviceId: "kinesis", text: "New wishes from the app reach me in seconds, and I deliver them straight into S3." },
@@ -224,9 +225,9 @@ ORDER BY wishes {{direction}}
       id: "d11-boss",
       type: "boss",
       points: 20,
-      prompt: "MINI BOSS: Christmas Eve analytics. Mrs Claus needs the top toys by state from a million stored letters, and a quick way to find upset children's letters.",
+      prompt: "MINI BOSS: New Year's Eve analytics. Mrs Claus needs the top toys by state from a million stored letters, and a quick way to find upset children's letters.",
       hint: "One step queries the stored data. The other reads the feelings.",
-      explanation: "Athena queries the letters in S3 with SQL, using tables a Glue crawler built, so there's no database to load. Comprehend detects negative sentiment, so upset letters can be answered first. Reading a million letters by hand, or training a model from scratch overnight, won't make Christmas Eve.",
+      explanation: "Athena queries the letters in S3 with SQL, using tables a Glue crawler built, so there's no database to load. Comprehend detects negative sentiment, so upset letters can be answered first. Reading a million letters by hand, or training a model from scratch overnight, won't be finished by New Year's Eve.",
       parts: [
         {
           id: "d11-boss-a",
@@ -292,7 +293,7 @@ Rivers   Drawing tablet 12,350
 (Data scanned: 2.1 GB   Run time: 4.2 s)
 
 Comprehend detect-sentiment, letter #88213:
-"My brother is sick and I just want him home for Christmas."
+"My brother is sick and I just want him home for New Year."
 { "Sentiment": "NEGATIVE",
   "SentimentScore": { "Positive": 0.01, "Negative": 0.93, "Neutral": 0.05, "Mixed": 0.01 } }`,
       questions: [
