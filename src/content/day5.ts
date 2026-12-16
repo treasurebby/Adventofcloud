@@ -261,6 +261,7 @@ export const day5: DayContent = {
     },
   ],
   lab: {
+    outcome: "An HTTPS-only security group",
     title: "Lab: Explore your VPC and build a tight security group",
     intro: "You'll find your default VPC and its subnets, then create a security group that allows HTTPS only, and delete it.",
     safety: "Viewing VPCs and creating a security group don't create running resources, but you are responsible for your account. Do not create a NAT gateway today: they are charged while they exist. Check the VPC pricing page on aws.amazon.com if unsure.",

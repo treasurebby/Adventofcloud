@@ -12,9 +12,9 @@ export function BackupCard({ code }: { code: string }) {
     <Card>
       <h2 class="card-title">Your backup code</h2>
       <p>
-        Your progress is saved in this browser. To keep it safe, copy this code and send it to yourself, for example
-        in Telegram Saved Messages. On a new phone, or after clearing your browser, paste it on the sign-up page to carry on.
-        It changes as you play, so copy it again after each room. Keep it to yourself: anyone with it can play as you.
+        Your progress is saved in this browser. Save a fresh code after each lesson.
+        On another device, choose “Restore progress with a backup code” on the sign-in screen.
+        Keep the code private. Anyone with it can play as you.
       </p>
       <div class="field">
         <label for="backup-code">Backup code</label>

@@ -49,7 +49,7 @@ function Login() {
   return (
     <Card>
       <form onSubmit={(e) => { e.preventDefault(); setBusy(true); passcodeMatches(code).then((ok) => { setWrong(!ok); if (ok) setAdmin(true); }, () => setWrong(true)).finally(() => setBusy(false)); }}>
-        <p>For the executive team only. Opens the dashboard and lets you preview every room. Nothing you do in executive mode scores or reaches the leaderboard.</p>
+        <p>For the executive team only. Opens the dashboard and lets you preview every lesson. Nothing you do in executive mode scores or reaches the leaderboard.</p>
         <div class="field">
           <label for="pass">Executive passcode</label>
           <input id="pass" type="password" autocomplete="off" value={code} onInput={(e) => setCode((e.target as HTMLInputElement).value)} />
@@ -104,7 +104,7 @@ function Dashboard() {
     [syncConfigured(), "Google Form sync is set up (config.ts → googleForm)"],
     [Boolean(CONFIG.leaderboardCsvUrl), "Public leaderboard CSV is set (config.ts → leaderboardCsvUrl)"],
     [/^[0-9a-f]{64}$/.test(CONFIG.adminPasscodeSha256), "Executive passcode set in .env (npm run exec-setup)"],
-    [soon.length === 0, soon.length ? `Content missing for Day ${soon.map((d) => d.day).join(", ")} (opens within 48 hours)` : "Content ready for every room opening in the next 48 hours"],
+    [soon.length === 0, soon.length ? `Content missing for Day ${soon.map((d) => d.day).join(", ")} (opens within 48 hours)` : "Content ready for every lesson opening in the next 48 hours"],
   ];
 
   return (
@@ -124,7 +124,7 @@ function Dashboard() {
 
       <div class="stat-grid">
         <div class="stat"><div class="stat-value">{board.length}</div><div class="stat-label">Learners on the board</div></div>
-        <div class="stat"><div class="stat-value">{opened}/12</div><div class="stat-label">Rooms open</div></div>
+        <div class="stat"><div class="stat-value">{opened}/12</div><div class="stat-label">Lessons open</div></div>
         <div class="stat"><div class="stat-value">{avg}</div><div class="stat-label">Average points</div></div>
         <div class="stat"><div class="stat-value">{best}</div><div class="stat-label">Longest streak</div></div>
       </div>
@@ -138,8 +138,8 @@ function Dashboard() {
 
       <h2>Schedule and preview</h2>
       <Table
-        caption="Every room, when it opens (Lagos time) and whether its content is written"
-        headers={["Day", "Room", "Opens", "Now", "Content", ""]}
+        caption="Every lesson, when it opens (Lagos time) and whether its content is written"
+        headers={["Day", "Lesson", "Opens", "Now", "Content", ""]}
         rows={CONFIG.days.map((d) => {
           const s = scheduleStatus(d.day, t);
           return [
@@ -169,9 +169,9 @@ function Dashboard() {
 
       <Card>
         <h2>Needs a nudge</h2>
-        <p class="muted">Behind on open rooms and no activity for 2 days. Display names only. Use your private sheet for contact details.</p>
+        <p class="muted">Behind on open lessons and no activity for 2 days. Display names only. Use your private sheet for contact details.</p>
         {inactive.length === 0 ? <p class="muted">Nobody to nudge right now.</p> : (
-          <ul>{inactive.map((r) => <li key={r.participantId}>{r.name}: {r.daysPassed} of {opened} rooms, last active {lagosTime(r.timestamp)}</li>)}</ul>
+          <ul>{inactive.map((r) => <li key={r.participantId}>{r.name}: {r.daysPassed} of {opened} lessons, last active {lagosTime(r.timestamp)}</li>)}</ul>
         )}
       </Card>
 

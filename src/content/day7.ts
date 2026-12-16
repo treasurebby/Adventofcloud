@@ -251,6 +251,7 @@ export const day7: DayContent = {
     },
   ],
   lab: {
+    outcome: "A Lambda function",
     title: "Lab: Your first Lambda function",
     intro: "You'll create a small Python function, test it with a wish, and find its logs in CloudWatch.",
     safety: "Lambda charges depend on requests and run time and change over time, and you are responsible for your account. Read the current AWS Free Tier and Lambda pricing pages on aws.amazon.com first, and delete the function at the end.",

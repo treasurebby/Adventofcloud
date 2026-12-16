@@ -43,7 +43,7 @@ export function PuzzleRunner({ content, progress, participantId, readOnly, onFin
   if (readOnly) {
     return (
       <div>
-        <Flashbar type="info">This room has closed. You can read every answer, but nothing new scores.</Flashbar>
+        <Flashbar type="info">This lesson has closed. You can read every answer, but nothing new scores.</Flashbar>
         {content.puzzles.map((p) => (
           <section class="card" key={p.id}>
             <h3>{p.prompt}</h3>

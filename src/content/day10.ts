@@ -250,6 +250,7 @@ export const day10: DayContent = {
     },
   ],
   lab: {
+    outcome: "An AWS cost estimate",
     title: "Lab: Estimate before you build, explore what you spent",
     intro: "You'll build a small estimate in the Pricing Calculator, share it, then explore your own account in Cost Explorer.",
     safety: "The Pricing Calculator is a public web tool and doesn't create resources. Cost Explorer only reads your billing data. Some Cost Explorer features, like API access, may be charged, so check the Cost Explorer pricing page on aws.amazon.com and stick to the console.",

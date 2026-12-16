@@ -257,6 +257,7 @@ export const day3: DayContent = {
     },
   ],
   lab: {
+    outcome: "An EC2 server",
     title: "Lab: Launch, inspect and terminate an EC2 server",
     intro: "You'll launch the smallest EC2 instance you can, find its details, then terminate it so nothing is left running.",
     safety: "Running instances can cost money. Before you start, read the current AWS Free Tier page and the EC2 pricing page on aws.amazon.com, because offers change. Terminate the instance as soon as you finish, and you are responsible for your account.",

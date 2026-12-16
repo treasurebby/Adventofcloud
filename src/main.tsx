@@ -36,11 +36,11 @@ function App() {
   );
   const tot = totals(t);
   const needsProfile = !state.profile && !state.admin && route.name !== "admin";
-  // The side menu lists the rooms: not needed while signing up or on the executive dashboard.
-  const showSideNav = !needsProfile && route.name !== "admin";
+  const lesson = !needsProfile && route.name === "day";
+  const showSideNav = !needsProfile && !lesson && route.name !== "admin";
 
   let page;
-  if (needsProfile) page = <RegisterPage />;
+  if (needsProfile) page = <RegisterPage key={route.name} signingUp={route.name === "register"} />;
   else if (route.name === "day") page = <RoomPage key={route.day} state={state} day={route.day} tab={route.tab} />;
   else if (route.name === "leaderboard") page = <LeaderboardPage state={state} />;
   else if (route.name === "profile") page = <ProfilePage state={state} statuses={statuses} />;
@@ -50,15 +50,22 @@ function App() {
   return (
     <>
       <a class="skip" href="#main">Skip to content</a>
-      <TopNav state={state} points={tot.totalPoints} streak={tot.streak} onMenu={showSideNav ? () => setMenu(true) : undefined} />
+      {lesson ? (
+        <header class="lesson-bar">
+          <a href="#/">← All lessons</a>
+          <span>Day {route.day} of {CONFIG.days.length}</span>
+        </header>
+      ) : (
+        <TopNav state={state} points={tot.totalPoints} streak={tot.streak} signingUp={route.name === "register"} onMenu={showSideNav ? () => setMenu(true) : undefined} />
+      )}
       {state.admin && (
         <div class="admin-banner" role="status">
-          EXECUTIVE MODE: all rooms open for preview, nothing scores or syncs.{" "}
+          EXECUTIVE MODE: all lessons open for preview, nothing scores or syncs.{" "}
           <button type="button" class="btn-link" onClick={() => setAdmin(false)}>Turn off</button>
         </div>
       )}
-      <div class="layout">
-        {showSideNav && <SideNav statuses={statuses} activeDay={route.name === "day" ? route.day : undefined} open={menu} onClose={() => setMenu(false)} />}
+      <div class={lesson ? "layout lesson-layout" : "layout"}>
+        {showSideNav && <SideNav statuses={statuses} route={route} open={menu} onClose={() => setMenu(false)} />}
         <main id="main" class="main" tabIndex={-1}>
           {skewed && (
             <Flashbar type="info" onDismiss={() => setSkewed(false)}>

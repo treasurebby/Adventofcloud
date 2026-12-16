@@ -7,7 +7,7 @@ export const day11: DayContent = {
     paragraphs: [
       "Over a million letters to Santa arrived this year as photos, emails and app messages, and they're piling up in S3. Santa's last delivery of the year is the New Year gifts, so Mrs Claus needs to know which toys are trending by state, which letters sound upset, and whether a chatbot could answer the simple questions.",
       "Your mission: turn the pile into a data lake you can query, stream live wishes as they arrive, build a dashboard, and let AI read the letters.",
-      "The next room is New Year's Eve, and everything has to hold at midnight.",
+      "The next lesson opens on New Year's Eve, and everything has to hold at midnight.",
     ],
     cloudy: [
       "Welcome to the Data and AI Sleigh! Data is only useful when you can ask it questions.",
@@ -261,6 +261,7 @@ ORDER BY wishes {{direction}}
     },
   ],
   lab: {
+    outcome: "A letter sentiment analysis",
     title: "Lab: Let AI read a letter to Santa",
     intro: "You'll use Amazon Comprehend's real-time analysis in the console to detect the language and sentiment of a short letter.",
     safety: "Comprehend charges per amount of text analysed, and prices change. Read the current AWS Free Tier and Comprehend pricing pages on aws.amazon.com first, analyse only a few short texts, and remember you are responsible for your account. Don't paste anyone's personal information.",

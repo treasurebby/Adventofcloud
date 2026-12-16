@@ -1,5 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap');
+
 /* Every design value lives here and nowhere else.
-   Theme: AWS Student Builder Group, Covenant University (purple, dark grid, pixel accents). */
+   Theme: AWS Student Builder Group, Covenant University (purple, charcoal, pixel accents). */
 :root {
   color-scheme: dark;
 
@@ -15,25 +17,23 @@
   --pixel-pink: #ff4fd8;
 
   /* Shell */
-  --color-nav-bg: #0b0f19;
+  --color-nav-bg: #1c1c1e;
   --color-accent: #a879ff;
   --color-button-primary: #8448ff;   /* white text 4.83:1 */
   --color-button-primary-hover: #7a3dff; /* white text 5.33:1 */
   --color-button-primary-text: #ffffff;
 
   /* Surfaces */
-  --color-page-bg: #111622;
-  --color-card-bg: #171d2b;
-  --color-raised-bg: #1f2638;
-  --color-card-border: #2c3550;     /* quiet card edge, decorative */
-  --color-control-border: #5f6b94;  /* form controls: 3.22:1 on card, 3.46:1 on page */
-  --color-grid-line: rgba(255, 255, 255, 0.035);
-  --grid-size: 40px;
+  --color-page-bg: #080808;
+  --color-card-bg: #202020;
+  --color-raised-bg: #313134;
+  --color-card-border: #414145;
+  --color-control-border: #808086;
   --radius-card: 2px;
 
   /* Text */
   --color-link: #b794ff;
-  --color-text: #eef0f7;
+  --color-text: #ffffff;
   --color-text-muted: #a1aac2;
   --color-text-on-dark: #ffffff;
   --color-text-on-bright: #0b0f19;
@@ -60,10 +60,8 @@
   --cat-management: #e7157b;
 
   /* Type */
-  /* Atkinson Hyperlegible: drawn for readers with low vision, so letters like I, l and 1 never blur together on a phone.
-     JetBrains Mono: the terminal face builders already know, matching the pixel posters. Both self-hosted, OFL. */
-  --font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --font-display: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --font-family: "TikTok Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-family);
   --font-size-body: 1.0625rem; /* 17px */
   --font-size-small: 0.875rem; /* 14px */
   --font-size-h1: 1.875rem; /* 30px */
@@ -85,8 +83,6 @@
   --pixel: 14px;
   --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.45);
   --scrim: rgba(5, 8, 15, 0.7);
-  --snow: rgba(255, 255, 255, 0.85);
-  --snow-opacity: 0.45;
 
   /* Characters (sticker style) */
   --char-ink: #1d1433;
@@ -99,7 +95,8 @@
 
   /* Layout */
   --content-max: 1080px;
-  --topnav-height: 52px;
-  --sidenav-width: 240px;
+  --topnav-height: 80px;
+  --sidenav-width: 320px;
+  --sidenav-active: #7700b8;
   --helppanel-width: 300px;
 }

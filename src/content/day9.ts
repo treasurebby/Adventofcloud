@@ -238,6 +238,7 @@ export const day9: DayContent = {
     },
   ],
   lab: {
+    outcome: "A CloudFormation stack",
     title: "Lab: One template, one stack, one clean delete",
     intro: "You'll deploy a CloudFormation stack that creates an S3 bucket, read its outputs, then delete the stack and watch the bucket go too.",
     safety: "An empty bucket created by a stack doesn't start any servers, but you are responsible for your account. Check the S3 and CloudFormation pricing pages on aws.amazon.com, and delete the stack at the end.",
