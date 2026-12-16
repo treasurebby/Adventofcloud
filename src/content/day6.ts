@@ -235,6 +235,7 @@ export const day6: DayContent = {
     },
   ],
   lab: {
+    outcome: "An encryption and access audit",
     title: "Lab: Check encryption and audit your credentials",
     intro: "You'll create a bucket, confirm it's encrypted by default, check account-level Block Public Access, and download the IAM credential report.",
     safety: "An empty S3 bucket and a credential report don't create running resources, but you are responsible for your account. Check the current S3 pricing page on aws.amazon.com and delete the bucket at the end.",

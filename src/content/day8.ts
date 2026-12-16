@@ -236,6 +236,7 @@ export const day8: DayContent = {
     },
   ],
   lab: {
+    outcome: "A CloudWatch dashboard",
     title: "Lab: Be the detective",
     intro: "You'll find your own recent actions in CloudTrail Event history, then build a small CloudWatch dashboard.",
     safety: "Viewing Event history and building one dashboard don't start any servers, but you are responsible for your account. Check the current CloudWatch pricing page on aws.amazon.com and delete the dashboard at the end.",

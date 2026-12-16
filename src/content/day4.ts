@@ -238,6 +238,7 @@ export const day4: DayContent = {
     },
   ],
   lab: {
+    outcome: "A DynamoDB table for wishes",
     title: "Lab: Your first DynamoDB table",
     intro: "You'll create a small DynamoDB table, save a wish, read it back, then delete the table.",
     safety: "DynamoDB charges depend on usage and change over time, and you are responsible for your account. Read the current AWS Free Tier page and the DynamoDB pricing page on aws.amazon.com before you start, and delete the table when you finish.",

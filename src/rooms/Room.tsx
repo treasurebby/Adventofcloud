@@ -14,7 +14,6 @@ import { backupCode, getDay, setState, type AppState } from "../store";
 import { BackupCard } from "../ui/BackupCard";
 import { availability } from "../unlock";
 import { Badge } from "../ui/Badge";
-import { Breadcrumbs } from "../ui/Breadcrumbs";
 import { Button } from "../ui/Button";
 import { Card, Cards } from "../ui/Cards";
 import { ShareCard } from "../ui/ShareCard";
@@ -28,11 +27,11 @@ import { LabView } from "./LabView";
 
 const TABS = [
   { id: "story", label: "Story" },
-  { id: "family", label: "Meet the Family" },
-  { id: "showdown", label: "Showdown" },
-  { id: "puzzles", label: "Puzzles" },
-  { id: "lab", label: "Hands-on Lab" },
-  { id: "complete", label: "Complete" },
+  { id: "family", label: "Learn" },
+  { id: "showdown", label: "Compare" },
+  { id: "puzzles", label: "Practise" },
+  { id: "lab", label: "Lab" },
+  { id: "complete", label: "Done" },
 ];
 
 export function Bubble({ text, who = "cloudy" }: { text: string; who?: string }) {
@@ -59,14 +58,7 @@ export function RoomPage({ state, day, tab }: { state: AppState; day: number; ta
 
   if (!cfg) return null;
   const accent = `var(--cat-${cfg.themeCategory})`;
-  const crumbs = [{ label: "Workshop", href: "#/" }, { label: `Day ${day}` }];
-
-  const header = (
-    <header class="room-header" style={{ "--card-accent": accent }}>
-      <Breadcrumbs items={crumbs} />
-      <h1>Day {day}: {cfg.title}</h1>
-    </header>
-  );
+  const header = <h1 class="lesson-title">{cfg.title}</h1>;
 
   if (locked) {
     const prev = dayConfig(day - 1);
@@ -78,7 +70,7 @@ export function RoomPage({ state, day, tab }: { state: AppState; day: number; ta
           {avail.status === "locked-prev" && prev && (
             <>
               <h2>Pass Day {prev.day} first</h2>
-              <p>Rooms open in order. Finish Day {prev.day}: {prev.title} to open this one.</p>
+              <p>Lessons open in order. Finish Day {prev.day}: {prev.title} to open this one.</p>
               <Button variant="primary" onClick={() => navigate({ name: "day", day: prev.day, tab: "story" })}>Go to Day {prev.day}</Button>
             </>
           )}
@@ -94,8 +86,8 @@ export function RoomPage({ state, day, tab }: { state: AppState; day: number; ta
         {header}
         <Card class="center">
           <Character id="cloudy" expression="thinking" size={110} />
-          <h2>Room being prepared</h2>
-          <p>The elves are still building this room. It will be ready before it unlocks. Check back soon.</p>
+          <h2>Lesson being prepared</h2>
+          <p>The elves are preparing this lesson. Check back soon.</p>
         </Card>
       </div>
     );
@@ -107,12 +99,17 @@ export function RoomPage({ state, day, tab }: { state: AppState; day: number; ta
     done: x.id === "puzzles" ? progress.bestPercent >= CONFIG.passMarkPercent : x.id === "lab" ? !!progress.pass : x.id === "complete" ? !!progress.pass : done.has(x.id),
   }));
   const go = (id: string) => navigate({ name: "day", day, tab: id });
-  const nextTab = (id: string) => <div class="row"><Button variant="primary" onClick={() => go(id)}>Continue</Button></div>;
+  const nextTab = (id: string) => (
+    <div class="lesson-actions">
+      <Glossary c={content} />
+      <Button variant="primary" onClick={() => go(id)}>Continue to {TABS.find((step) => step.id === id)?.label} →</Button>
+    </div>
+  );
 
   return (
     <div>
       {header}
-      {avail.readOnly && <Flashbar type="info">This room has closed. Everything is viewable; nothing new scores.</Flashbar>}
+      {avail.readOnly && <Flashbar type="info">This lesson has closed. You can still review it, but you can’t earn more points.</Flashbar>}
       <Tabs tabs={tabs} active={activeTab} hrefFor={(id) => `#/day/${day}/${id}`} />
       <div class="room-body">
         {activeTab === "story" && <StoryTab c={content} next={nextTab("family")} />}
@@ -130,8 +127,8 @@ export function RoomPage({ state, day, tab }: { state: AppState; day: number; ta
 
 function Glossary({ c }: { c: DayContent }) {
   return (
-    <Button variant="link" onClick={() => openHelp({ title: "Today's glossary", body: <dl class="glossary">{c.glossary.map((g) => <div key={g.term}><dt>{g.term}</dt><dd>{g.text}</dd></div>)}</dl> })}>
-      Open today's glossary
+    <Button onClick={() => openHelp({ title: "Today's glossary", body: <dl class="glossary">{c.glossary.map((g) => <div key={g.term}><dt>{g.term}</dt><dd>{g.text}</dd></div>)}</dl> })}>
+      Today’s glossary
     </Button>
   );
 }
@@ -139,12 +136,15 @@ function Glossary({ c }: { c: DayContent }) {
 function StoryTab({ c, next }: { c: DayContent; next: preact.ComponentChildren }) {
   return (
     <div>
+      <dl class="lesson-summary">
+        <div><dt>You will build</dt><dd>{c.lab.outcome}</dd></div>
+        <div><dt>Time</dt><dd>Self-paced</dd></div>
+        <div><dt>You need</dt><dd>An AWS account for Track A only</dd></div>
+      </dl>
       <Card class="story">
         <h2>{c.story.title}</h2>
         {c.story.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
       </Card>
-      {c.story.cloudy.map((b, i) => <Bubble key={i} text={b} />)}
-      <Glossary c={c} />
       {next}
     </div>
   );
@@ -153,6 +153,10 @@ function StoryTab({ c, next }: { c: DayContent; next: preact.ComponentChildren }
 function FamilyTab({ c, accent, next }: { c: DayContent; accent: string; next: preact.ComponentChildren }) {
   return (
     <div>
+      <details>
+        <summary>Cloudy’s introduction</summary>
+        {c.story.cloudy.map((b, i) => <Bubble key={i} text={b} />)}
+      </details>
       <p class="lead">Meet the whole family. Each one has a job it is great at, and jobs it should never take.</p>
       <Cards min={280}>
         {c.services.map((s) => (

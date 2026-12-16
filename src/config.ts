@@ -66,7 +66,7 @@ export const CONFIG = {
   /** Optional: link to the private organiser Google Sheet, shown on the executive dashboard. Google still controls who can open it. */
   organiserSheetUrl: "https://docs.google.com/spreadsheets/d/1YbAC0UjepDg16N56FrD2TR3bP0kC68E4SAyUvV_FkCI/edit",
   hashtag: "#AdventOfCloud",
-  shareInvite: "Learn AWS with me, one room a day until New Year’s Eve.",
+  shareInvite: "Learn AWS with me, one lesson a day until New Year’s Eve.",
 };
 
 export function dayConfig(day: number): DayConfig | undefined {

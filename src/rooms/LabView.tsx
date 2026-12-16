@@ -145,7 +145,7 @@ export function LabView({ day, lab, state, readOnly, onDone }: { day: number; la
           <strong>{accepted} of 3</strong> lab items accepted ({accepted * LAB_POINTS_PER_ITEM} points before streak bonus).
           You need {LAB_ITEMS_TO_PASS} to pass.
         </p>
-        <Button variant="primary" disabled={accepted < LAB_ITEMS_TO_PASS} onClick={onDone}>Finish the room</Button>
+        <Button variant="primary" disabled={accepted < LAB_ITEMS_TO_PASS} onClick={onDone}>Finish the lesson</Button>
       </section>
     </div>
   );

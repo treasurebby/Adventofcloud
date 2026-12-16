@@ -264,6 +264,7 @@ export const day1: DayContent = {
     },
   ],
   lab: {
+    outcome: "A budget alert and a limited user",
     title: "Lab: Lock the front door and set the spending alarm",
     intro: "In your own AWS account, you'll confirm root is protected, create a budget alert, and create a limited user whose access gets politely refused.",
     safety: "These steps are designed to cost nothing, but you are responsible for your account. Before you start, read the current AWS Free Tier page and the AWS Budgets pricing page on aws.amazon.com, because offers and limits change.",

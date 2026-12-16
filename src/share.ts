@@ -53,10 +53,8 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, width: number): strin
 }
 
 export async function drawCard(spec: CardSpec): Promise<Blob> {
-  const mono = `"JetBrains Mono", Consolas, monospace`;
-  const sans = `"Atkinson Hyperlegible", "Segoe UI", sans-serif`;
+  const sans = token("--font-family");
   await Promise.all([
-    document.fonts.load(`700 64px ${mono}`),
     document.fonts.load(`400 34px ${sans}`),
     document.fonts.load(`700 40px ${sans}`),
   ]).catch(() => undefined);
@@ -85,7 +83,7 @@ export async function drawCard(spec: CardSpec): Promise<Blob> {
 
   // Masthead
   ctx.textBaseline = "alphabetic";
-  ctx.font = `700 44px ${mono}`;
+  ctx.font = `700 44px ${sans}`;
   ctx.fillStyle = text;
   ctx.fillText("Advent of Cloud", PAD, PAD + 16);
   const mw = ctx.measureText("Advent of Cloud ").width;
@@ -109,7 +107,7 @@ export async function drawCard(spec: CardSpec): Promise<Blob> {
   ctx.fillStyle = muted;
   ctx.fillText(spec.kicker, PAD, y);
   y += 82;
-  ctx.font = `700 68px ${mono}`;
+  ctx.font = `700 68px ${sans}`;
   ctx.fillStyle = text;
   const titleLines = wrap(ctx, spec.title, W - PAD * 2 - 50);
   titleLines.forEach((l, i) => {
@@ -131,7 +129,7 @@ export async function drawCard(spec: CardSpec): Promise<Blob> {
     const colW = (W - PAD * 2) / spec.figures.length;
     spec.figures.forEach(([value, label], i) => {
       const x = PAD + i * colW;
-      ctx.font = `700 64px ${mono}`;
+      ctx.font = `700 64px ${sans}`;
       ctx.fillStyle = text;
       ctx.fillText(value, x, y + 50);
       ctx.font = `400 30px ${sans}`;

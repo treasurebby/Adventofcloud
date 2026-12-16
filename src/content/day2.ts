@@ -260,6 +260,7 @@ aws s3api put-bucket-{{feature}} --bucket santa-site-2026 \\
     },
   ],
   lab: {
+    outcome: "A notice board hosted on S3",
     title: "Lab: Host the workshop's notice board on S3",
     intro: "You'll create a bucket, host a one-page website from it, prove it works, then delete everything.",
     safety: "This lab uses very little storage and traffic, but you are responsible for your account. Check the current AWS Free Tier page and the Amazon S3 pricing page on aws.amazon.com before you start, and always finish the cleanup.",

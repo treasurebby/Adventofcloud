@@ -60,6 +60,7 @@ export interface LabVerifyItem {
 }
 
 export interface Lab {
+  outcome: string;
   title: string;
   intro: string;
   safety: string;

@@ -5,11 +5,11 @@ export const day12: DayContent = {
   story: {
     title: "BOSS LEVEL: Countdown to Midnight",
     paragraphs: [
-      "It's New Year's Eve, and Santa has one last delivery: a New Year gift for every child in Nigeria, opened at the stroke of midnight. The Gift Delivery System must handle them all at once, survive a data-centre failure, keep every wish private and not bankrupt the North Pole. Everything you've learned in the last eleven rooms comes together tonight.",
+      "It's New Year's Eve, and Santa has one last delivery: a New Year gift for every child in Nigeria, opened at the stroke of midnight. The Gift Delivery System must handle them all at once, survive a data-centre failure, keep every wish private and not bankrupt the North Pole. Everything you've learned in the last eleven lessons comes together tonight.",
       "Your mission: design it, defend it, watch it, and clean up your account so you start the new year with a tidy cloud.",
     ],
     cloudy: [
-      "This is it, builder! The final room. No new services today, just everything you know, working together.",
+      "This is it, builder! The final lesson. No new services today, just everything you know, working together.",
       "Think in layers: the front door, the app, the data, the messages, the guards and the watchtower.",
       "Finish by checking your account is clean. A tidy account is a safe account. Happy New Year!",
     ],
@@ -266,6 +266,7 @@ export const day12: DayContent = {
     },
   ],
   lab: {
+    outcome: "A year-end account audit",
     title: "Lab: The New Year's Eve clean-up audit",
     intro: "Builders leave the workshop tidy. You'll check your account for anything left running from the last eleven labs, and confirm your safety nets are still on.",
     safety: "This lab only looks at your account and deletes leftovers. You are responsible for your account. If you find anything you don't recognise, don't delete it in a panic: check CloudTrail to see who created it first.",
