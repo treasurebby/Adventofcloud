@@ -79,9 +79,9 @@ code, pre { font-family: ui-monospace, Consolas, "Courier New", monospace; }
 .room-art:is([data-room="4"], [data-room="8"], [data-room="12"]) { background-position-x: 95.38%; }
 .room-art:is([data-room="5"], [data-room="6"], [data-room="7"], [data-room="8"]) { background-position-y: 49.11%; }
 .room-art:is([data-room="9"], [data-room="10"], [data-room="11"], [data-room="12"]) { background-position-y: 92.49%; }
-.topnav-brand .room-art { width: 32px; }
+.topnav-cloudy svg { display: block; width: 38px; height: auto; }
 @media (min-width: 901px) {
-  .topnav-brand .room-art { width: 40px; }
+  .topnav-cloudy svg { width: 50px; }
   .topnav-title { gap: var(--space-xs); }
   .topnav-title b { font-size: var(--font-size-h3); }
   .topnav-sub { font-size: 0.75rem; }
@@ -221,7 +221,7 @@ body:has(.workshop-modal[open]) { overflow: hidden; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn-primary { background: var(--color-button-primary); border-color: var(--color-button-primary); color: var(--color-button-primary-text); }
 .btn-primary:hover:not(:disabled) { background: var(--color-button-primary-hover); border-color: var(--color-button-primary-hover); }
-.btn-primary:active:not(:disabled) { background: var(--color-info); border-color: var(--color-info); }
+.btn-primary:active:not(:disabled) { background: var(--color-highlight); border-color: var(--color-highlight); }
 .btn-link, .info-link { background: none; border: 0; color: var(--color-link); padding: 0; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
 
 /* Badges, flash, progress */
@@ -241,7 +241,7 @@ body:has(.workshop-modal[open]) { overflow: hidden; }
 .progress { margin: var(--space-s) 0 var(--space-m); }
 .progress-label { display: flex; justify-content: space-between; font-size: var(--font-size-small); color: var(--color-text-muted); }
 .progress-track { height: 8px; background: var(--color-card-border); border-radius: var(--radius-pill); overflow: hidden; }
-.progress-fill { height: 100%; background: var(--color-info); }
+.progress-fill { height: 100%; background: var(--color-link); }
 
 /* Cards and panels */
 .cards { display: grid; gap: var(--space-m); }
@@ -378,7 +378,7 @@ body:has(.workshop-modal[open]) { overflow: hidden; }
 .field input[aria-invalid="true"] { border-color: var(--color-error); }
 .field p { margin: var(--space-xs) 0; }
 .check { display: flex; gap: var(--space-s); align-items: flex-start; margin: var(--space-s) 0; cursor: pointer; }
-.check input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
+.check input { accent-color: var(--color-button-primary); margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
 .account-switch {
   padding: 6px var(--space-m); border: 1px solid var(--color-control-border);
   border-radius: 4px; color: inherit; text-decoration: none; white-space: nowrap;
@@ -387,7 +387,8 @@ body:has(.workshop-modal[open]) { overflow: hidden; }
 .main:has(.register) { display: flex; flex-direction: column; }
 .register { width: 100%; max-width: 800px; margin: auto; font-size: 1rem; }
 .register .card {
-  border-color: #303030; margin: 0;
+  border: 2px solid var(--color-link); border-radius: 12px; margin: 0;
+  box-shadow: 0 5px var(--color-brand);
   padding: clamp(20px, 4vw, 36px);
 }
 .register h1 { margin: 0 0 var(--space-l); font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -0.04em; }
@@ -395,10 +396,8 @@ body:has(.workshop-modal[open]) { overflow: hidden; }
   background: var(--color-page-bg); border-width: 1px; border-radius: 4px;
 }
 .register .btn-primary {
-  width: 100%; background: #e8e7e5; color: #080808; border: 0; border-radius: 4px;
+  width: 100%; border: 0; border-radius: 4px;
 }
-.register .btn-primary:hover { background: white; }
-.register a, .register .btn-link { color: inherit; }
 .account-help { margin: var(--space-l) 0 var(--space-s); padding-top: var(--space-m); border-top: 1px solid var(--color-card-border); }
 .notice { color: var(--color-text-muted); font-size: var(--font-size-small); }
 .segmented { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-s) 0; }

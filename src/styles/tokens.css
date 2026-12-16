@@ -1,14 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap');
 
 /* Every design value lives here and nowhere else.
-   Theme: AWS Student Builder Group, Covenant University (purple, charcoal, pixel accents). */
+   Theme: AWS Student Builder Group, Covenant University (midnight blue, orange buttons, pixel accents; Cloudy stays purple). */
 :root {
   color-scheme: dark;
 
   /* Brand */
-  --color-brand: #8c4fff;          /* Builder purple */
-  --color-brand-strong: #a879ff;
-  --color-brand-soft: rgba(140, 79, 255, 0.16);
+  --color-brand: #2f7de1;
+  --color-brand-strong: #6db3ff;
+  --color-brand-soft: rgba(47, 125, 225, 0.16);
   --color-highlight: #ff9900;       /* the one highlight idea: a terminal cursor block */
   --pixel-purple: #a855f7;
   --pixel-orange: #ff9900;
@@ -17,24 +17,24 @@
   --pixel-pink: #ff4fd8;
 
   /* Shell */
-  --color-nav-bg: #1c1c1e;
-  --color-accent: #a879ff;
-  --color-button-primary: #8448ff;   /* white text 4.83:1 */
-  --color-button-primary-hover: #7a3dff; /* white text 5.33:1 */
-  --color-button-primary-text: #ffffff;
+  --color-nav-bg: #0d1a33;
+  --color-accent: #6db3ff;
+  --color-button-primary: #ff9900;
+  --color-button-primary-hover: #ffb13d;
+  --color-button-primary-text: #0b0f19;
 
   /* Surfaces */
-  --color-page-bg: #080808;
-  --color-card-bg: #202020;
-  --color-raised-bg: #313134;
-  --color-card-border: #414145;
-  --color-control-border: #808086;
+  --color-page-bg: #050b18;
+  --color-card-bg: #0d1a33;
+  --color-raised-bg: #16294d;
+  --color-card-border: #274a85;
+  --color-control-border: #6c93d6;
   --radius-card: 2px;
 
   /* Text */
-  --color-link: #b794ff;
+  --color-link: #6db3ff;
   --color-text: #ffffff;
-  --color-text-muted: #a1aac2;
+  --color-text-muted: #a9bad8;
   --color-text-on-dark: #ffffff;
   --color-text-on-bright: #0b0f19;
 
@@ -42,7 +42,7 @@
   --color-success: #0d7a3f;         /* white text 5.42:1 */
   --color-error: #c5303a;
   --color-warning: #ff9900;
-  --color-info: #5b3fd1;
+  --color-info: #1f5fbf;
   --color-success-fg: #3ddc84;
   --color-error-fg: #ff7a80;
 
@@ -97,6 +97,6 @@
   --content-max: 1080px;
   --topnav-height: 80px;
   --sidenav-width: 320px;
-  --sidenav-active: #7700b8;
+  --sidenav-active: #17457f;
   --helppanel-width: 300px;
 }

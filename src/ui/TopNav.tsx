@@ -1,4 +1,5 @@
 import { CONFIG } from "../config";
+import { Character } from "../characters";
 import { logOut, type AppState } from "../store";
 
 export function TopNav({ state, points, streak, signingUp, onMenu }: { state: AppState; points: number; streak: number; signingUp: boolean; onMenu?: () => void }) {
@@ -6,7 +7,7 @@ export function TopNav({ state, points, streak, signingUp, onMenu }: { state: Ap
     <header class="topnav">
       {onMenu && <button type="button" class="topnav-menu" aria-label="Open navigation" onClick={onMenu}>☰</button>}
       <a href="#/" class="topnav-brand">
-        <span class="room-art" data-room="1" aria-hidden="true" />
+        <span class="topnav-cloudy" aria-hidden="true"><Character id="cloudy" expression="happy" size={48} /></span>
         <span class="topnav-title">
           <b>Advent of Cloud <span class="topnav-year">2026</span></b>
           <span class="topnav-sub">AWS Student Builder Group, Covenant University</span>
