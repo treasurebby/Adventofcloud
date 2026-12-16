@@ -1,6 +1,6 @@
-﻿# Advent of Cloud 2026
+# Advent of Cloud 2026
 
-A 12-day AWS learning challenge for the AWS Student Builder Group at Covenant University. One room unlocks each day from 14 December to Christmas Day, in the group's purple Builder style with a light Christmas layer.
+A 12-day AWS learning challenge for the AWS Student Builder Group at Covenant University. One room unlocks each day from 21 December 2026 to New Year’s Day 2027, in the group's purple Builder style with a light Christmas layer.
 
 It is a static site: no server and no database. Progress is saved in each learner's browser. Optionally, the app sends events to a Google Form so organisers can track everyone, and reads a published Google Sheet tab for the public leaderboard.
 

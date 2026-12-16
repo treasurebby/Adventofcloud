@@ -15,34 +15,34 @@ const passedDay = (passAt: string, streak = 1, onTime = true): DayProgress => ({
 });
 
 describe("1. date lock", () => {
-  it("Day 2 is locked on 14 Dec even if Day 1 is passed, and opens at 15 Dec 00:00 Lagos", () => {
-    const days = { 1: passedDay("2026-12-14T10:00:00+01:00") };
-    expect(availability(2, days, at("2026-12-14T23:59:59+01:00"), false).status).toBe("locked-date");
-    expect(availability(2, days, at("2026-12-15T00:00:00+01:00"), false).status).toBe("available");
+  it("Day 2 is locked on 21 Dec even if Day 1 is passed, and opens at 22 Dec 00:00 Lagos", () => {
+    const days = { 1: passedDay("2026-12-21T10:00:00+01:00") };
+    expect(availability(2, days, at("2026-12-21T23:59:59+01:00"), false).status).toBe("locked-date");
+    expect(availability(2, days, at("2026-12-22T00:00:00+01:00"), false).status).toBe("available");
   });
 });
 
 describe("2. prerequisite lock", () => {
-  it("Day 3 stays locked on 16 Dec if Day 2 was never passed", () => {
-    const days = { 1: passedDay("2026-12-14T10:00:00+01:00") };
-    expect(availability(3, days, at("2026-12-16T12:00:00+01:00"), false).status).toBe("locked-prev");
+  it("Day 3 stays locked on 23 Dec if Day 2 was never passed", () => {
+    const days = { 1: passedDay("2026-12-21T10:00:00+01:00") };
+    expect(availability(3, days, at("2026-12-23T12:00:00+01:00"), false).status).toBe("locked-prev");
   });
 });
 
 describe("3. streaks", () => {
   it("on-time passes on 14, 15, 16 give streak 3 and multiplier 1.2", () => {
     let streak = 0;
-    for (const [day, iso] of [[1, "2026-12-14T20:00:00+01:00"], [2, "2026-12-15T09:00:00+01:00"], [3, "2026-12-16T23:59:00+01:00"]] as const) {
+    for (const [day, iso] of [[1, "2026-12-21T20:00:00+01:00"], [2, "2026-12-22T09:00:00+01:00"], [3, "2026-12-23T23:59:00+01:00"]] as const) {
       streak = nextStreak(streak, isOnTime(dayConfig(day)!, at(iso)));
     }
     expect(streak).toBe(3);
     expect(streakMultiplier(streak)).toBeCloseTo(1.2);
   });
   it("passing Day 2 on the 16th resets the streak, and the next on-time day starts again at 1", () => {
-    const s1 = nextStreak(0, isOnTime(dayConfig(1)!, at("2026-12-14T20:00:00+01:00")));
-    const s2 = nextStreak(s1, isOnTime(dayConfig(2)!, at("2026-12-16T00:30:00+01:00")));
+    const s1 = nextStreak(0, isOnTime(dayConfig(1)!, at("2026-12-21T20:00:00+01:00")));
+    const s2 = nextStreak(s1, isOnTime(dayConfig(2)!, at("2026-12-23T00:30:00+01:00")));
     expect(s2).toBe(0);
-    expect(nextStreak(s2, isOnTime(dayConfig(3)!, at("2026-12-16T22:00:00+01:00")))).toBe(1);
+    expect(nextStreak(s2, isOnTime(dayConfig(3)!, at("2026-12-23T22:00:00+01:00")))).toBe(1);
   });
   it("multiplier never drops below 1 and caps at 1.5", () => {
     expect(streakMultiplier(0)).toBe(1);
@@ -93,12 +93,12 @@ describe("8. seeded shuffle", () => {
 
 describe("9. Day 12 closes", () => {
   it("is read-only after closesAt", () => {
-    expect(isReadOnly(12, at("2026-12-28T23:59:59+01:00"))).toBe(false);
-    expect(isReadOnly(12, at("2026-12-29T00:00:00+01:00"))).toBe(true);
-    expect(availability(12, {}, at("2026-12-29T09:00:00+01:00"), true).readOnly).toBe(true);
+    expect(isReadOnly(12, at("2027-01-04T23:59:59+01:00"))).toBe(false);
+    expect(isReadOnly(12, at("2027-01-05T00:00:00+01:00"))).toBe(true);
+    expect(availability(12, {}, at("2027-01-05T09:00:00+01:00"), true).readOnly).toBe(true);
   });
   it("uses closesAt as the on-time boundary", () => {
-    expect(isOnTime(dayConfig(12)!, at("2026-12-27T12:00:00+01:00"))).toBe(true);
+    expect(isOnTime(dayConfig(12)!, at("2027-01-03T12:00:00+01:00"))).toBe(true);
   });
 });
 
@@ -109,7 +109,7 @@ describe("10. time source", () => {
     expect(chooseOffset(0, 6 * 60_000)).toBe(6 * 60_000);
   });
   it("applies the server Date header to now()", async () => {
-    const device = at("2026-12-14T10:00:00+01:00");
+    const device = at("2026-12-21T10:00:00+01:00");
     setDeviceClock(() => device);
     const server = new Date(device + 3600_000).toUTCString();
     const fakeFetch = (async () => new Response(null, { headers: { Date: server } })) as typeof fetch;
